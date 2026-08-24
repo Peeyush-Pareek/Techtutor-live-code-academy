@@ -1,0 +1,11 @@
+{
+  "name": "Gainstars TechStudio - Code & Mentorship Academy",
+  "description": "Gainstars (Gainstars.in) cross-platform tech learning and live mentorship academy with universal class scheduler for tutors and students, live classes with Q&A discussion, course completion badges & verified certificates, student registration, code sandbox, quizzes, and parent portal.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
