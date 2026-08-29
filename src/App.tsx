@@ -43,6 +43,7 @@ import { MobileNavDock } from './components/MobileNavDock';
 import { AICourseAdvisorModal } from './components/AICourseAdvisorModal';
 import { MobileAppModal } from './components/MobileAppModal';
 import { MyEnrollmentsModal } from './components/MyEnrollmentsModal';
+import { DigitalPresenceHubModal } from './components/DigitalPresenceHubModal';
 import { api } from './services/api';
 import {
   Bot,
@@ -130,6 +131,7 @@ export default function App() {
   const [isCourseAdvisorOpen, setIsCourseAdvisorOpen] = useState(false);
   const [isMobileAppModalOpen, setIsMobileAppModalOpen] = useState(false);
   const [isMyEnrollmentsOpen, setIsMyEnrollmentsOpen] = useState(false);
+  const [isDigitalPresenceOpen, setIsDigitalPresenceOpen] = useState(false);
 
   // Payment & Tutor Application Modals
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
@@ -399,6 +401,7 @@ export default function App() {
         onOpenMobileAppModal={() => setIsMobileAppModalOpen(true)}
         onOpenAICourseAdvisor={() => setIsCourseAdvisorOpen(true)}
         onOpenMyEnrollments={() => setIsMyEnrollmentsOpen(true)}
+        onOpenDigitalPresence={() => setIsDigitalPresenceOpen(true)}
         upcomingSessionsCount={bookings.filter((b) => b.status === 'upcoming').length}
       />
 
@@ -510,14 +513,17 @@ export default function App() {
       {/* Floating AI Tutor Assistant FAB Button */}
       <div className="fixed bottom-20 right-4 lg:bottom-6 lg:right-6 z-30 flex items-center gap-3">
         <button
+          id="fab-ai-mentor-btn"
           onClick={() => setIsAiBotOpen(true)}
-          className="group p-3 sm:px-4 sm:py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-xl flex items-center gap-2.5 transition-all hover:scale-105 border border-slate-700 cursor-pointer"
+          className="group p-3 sm:px-4 sm:py-3 rounded-2xl bg-gradient-to-r from-slate-950 via-slate-900 to-amber-950 hover:from-slate-900 hover:to-amber-900 text-white font-bold text-xs shadow-2xl flex items-center gap-2.5 transition-all hover:scale-105 border border-amber-500/40 cursor-pointer ring-1 ring-amber-500/20"
         >
           <div className="relative">
-            <Bot className="w-4 h-4 text-blue-400" />
+            <Sparkles className="w-4 h-4 text-amber-400 animate-pulse" />
             <span className="absolute -top-1 -right-1 w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
           </div>
-          <span className="hidden sm:inline">Ask Gainstars AI Mentor</span>
+          <span className="hidden sm:inline tracking-tight font-serif">
+            Ask VidyaMarg AI Mentor (विद्यामार्ग)
+          </span>
         </button>
       </div>
 
@@ -718,6 +724,16 @@ export default function App() {
           });
         }}
       />
+
+      {/* Standalone Digital Presence, Social Share & Embed Hub */}
+      {isDigitalPresenceOpen && (
+        <DigitalPresenceHubModal
+          course={MOCK_COURSES[0]}
+          activeLesson={MOCK_COURSES[0].lessons[0]}
+          onClose={() => setIsDigitalPresenceOpen(false)}
+          studentName={currentUser.name || 'Alex Rivera'}
+        />
+      )}
     </div>
   );
 }

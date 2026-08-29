@@ -21,6 +21,7 @@ import {
   Smartphone,
   Compass,
   Clock,
+  Globe,
 } from 'lucide-react';
 import { UserRole, CourseTier, UserProfile } from '../types';
 import { GainstarsLogo } from './GainstarsLogo';
@@ -40,6 +41,7 @@ interface NavbarProps {
   onOpenMobileAppModal?: () => void;
   onOpenAICourseAdvisor?: () => void;
   onOpenMyEnrollments?: () => void;
+  onOpenDigitalPresence?: () => void;
   upcomingSessionsCount?: number;
 }
 
@@ -58,6 +60,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenMobileAppModal,
   onOpenAICourseAdvisor,
   onOpenMyEnrollments,
+  onOpenDigitalPresence,
   upcomingSessionsCount = 1,
 }) => {
   const getTierLabel = () => {
@@ -96,6 +99,15 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               <Smartphone className="w-3 h-3 text-amber-400" />
               <span>📱 Download App</span>
+            </button>
+          )}
+          {onOpenDigitalPresence && (
+            <button
+              onClick={onOpenDigitalPresence}
+              className="flex items-center gap-1 text-cyan-300 hover:text-white font-semibold transition-colors cursor-pointer bg-cyan-500/10 px-2 py-0.5 rounded border border-cyan-500/30"
+            >
+              <Globe className="w-3 h-3 text-cyan-400" />
+              <span>🌐 Digital Presence & Embed</span>
             </button>
           )}
           {onOpenAICourseAdvisor && (

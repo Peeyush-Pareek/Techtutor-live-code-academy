@@ -272,19 +272,26 @@ export const CourseCatalogView: React.FC<CourseCatalogViewProps> = ({
           return (
             <div
               key={course.id}
-              className="group flex flex-col bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition-all duration-200 hover:border-blue-200"
+              className="group flex flex-col bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:border-amber-300/80 relative"
             >
-              {/* Thumbnail with overlay badges */}
-              <div className="relative aspect-video w-full overflow-hidden bg-slate-900">
+              {/* YouTube Video Frame Thumbnail with overlay badges */}
+              <div className="relative aspect-video w-full overflow-hidden bg-slate-950 cursor-pointer" onClick={() => isTierAccessible && onSelectCourseLesson(course, course.lessons[0])}>
                 <img
                   src={course.thumbnail}
                   alt={course.title}
-                  className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent" />
 
-                {/* Tier Badge */}
-                <div className="absolute top-3 left-3 flex items-center gap-1.5">
+                {/* Glowing Center Play Overlay */}
+                <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-80 group-hover:opacity-100 transition-opacity">
+                  <div className="w-13 h-13 rounded-2xl bg-red-600/90 text-white flex items-center justify-center shadow-lg group-hover:scale-115 transition-transform duration-300 border border-white/30 backdrop-blur-xs">
+                    <Play className="w-6 h-6 fill-current translate-x-0.5" />
+                  </div>
+                </div>
+
+                {/* Top Badges */}
+                <div className="absolute top-3 left-3 flex items-center gap-1.5 z-10">
                   <span
                     className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border shadow-xs ${getTierBadgeStyle(
                       course.tier
@@ -293,30 +300,28 @@ export const CourseCatalogView: React.FC<CourseCatalogViewProps> = ({
                     {course.tier} Tier
                   </span>
 
-                  {course.playlistId && (
-                    <span className="text-[10px] bg-red-600 text-white font-bold px-2 py-0.5 rounded-full flex items-center gap-1 shadow-sm">
-                      <Youtube className="w-3 h-3 fill-current" /> Playlist
-                    </span>
-                  )}
+                  <span className="text-[10px] bg-red-600 text-white font-extrabold px-2 py-0.5 rounded-full flex items-center gap-1 shadow-sm">
+                    <Youtube className="w-3 h-3 fill-current" /> YouTube 4K
+                  </span>
                 </div>
 
                 {/* Lock overlay if locked */}
                 {!isTierAccessible && (
-                  <div className="absolute top-3 right-3 bg-slate-950/90 text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded-lg flex items-center gap-1 text-[10px] font-bold">
+                  <div className="absolute top-3 right-3 bg-slate-950/90 text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded-lg flex items-center gap-1 text-[10px] font-bold z-10 shadow-md">
                     <Lock className="w-3 h-3" />
                     <span>{course.tier.toUpperCase()} ONLY</span>
                   </div>
                 )}
 
-                {/* Video count & hours badge */}
-                <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-xs text-white">
-                  <span className="flex items-center gap-1 bg-slate-900/80 backdrop-blur-xs px-2.5 py-1 rounded-md text-[11px] font-medium">
+                {/* Bottom Video duration & lecture stats */}
+                <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-xs text-white z-10">
+                  <span className="flex items-center gap-1.5 bg-slate-950/85 backdrop-blur-md px-2.5 py-1 rounded-xl text-[11px] font-semibold border border-slate-700/60 shadow-xs">
                     <Video className="w-3.5 h-3.5 text-red-400" />
-                    {course.lessonsCount} Video Modules
+                    <span>{course.lessonsCount} Masterclasses</span>
                   </span>
-                  <span className="flex items-center gap-1 bg-slate-900/80 backdrop-blur-xs px-2.5 py-1 rounded-md text-[11px] font-medium text-slate-300">
-                    <Clock className="w-3 h-3" />
-                    {course.totalHours}
+                  <span className="flex items-center gap-1.5 bg-slate-950/85 backdrop-blur-md px-2.5 py-1 rounded-xl text-[11px] font-semibold text-slate-200 border border-slate-700/60 shadow-xs font-mono">
+                    <Clock className="w-3.5 h-3.5 text-amber-400" />
+                    <span>{course.totalHours}</span>
                   </span>
                 </div>
               </div>
@@ -325,7 +330,7 @@ export const CourseCatalogView: React.FC<CourseCatalogViewProps> = ({
               <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                 <div className="space-y-2">
                   <div className="flex items-center justify-between text-xs text-slate-500">
-                    <span className="font-bold text-blue-600 uppercase tracking-wider text-[11px]">
+                    <span className="font-bold text-amber-600 uppercase tracking-wider text-[11px]">
                       {course.category}
                     </span>
                     <span className="flex items-center gap-1 text-slate-700 font-bold text-xs">
@@ -334,7 +339,10 @@ export const CourseCatalogView: React.FC<CourseCatalogViewProps> = ({
                     </span>
                   </div>
 
-                  <h3 className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-2 leading-snug">
+                  <h3
+                    onClick={() => isTierAccessible && onSelectCourseLesson(course, course.lessons[0])}
+                    className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-amber-600 transition-colors line-clamp-2 leading-snug cursor-pointer font-serif"
+                  >
                     {course.title}
                   </h3>
 
@@ -364,7 +372,7 @@ export const CourseCatalogView: React.FC<CourseCatalogViewProps> = ({
                     <img
                       src={course.instructor.avatar}
                       alt={course.instructor.name}
-                      className="w-8 h-8 rounded-full object-cover border border-amber-300 shrink-0 shadow-xs"
+                      className="w-8 h-8 rounded-full object-cover border border-amber-400 shrink-0 shadow-xs"
                     />
                     <div className="text-left min-w-0">
                       <div className="text-xs font-bold text-slate-800 truncate">
@@ -382,7 +390,7 @@ export const CourseCatalogView: React.FC<CourseCatalogViewProps> = ({
                         target="_blank"
                         rel="noopener noreferrer"
                         title="Watch Full Playlist on YouTube"
-                        className="p-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-100 transition-colors"
+                        className="p-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 transition-colors"
                       >
                         <Youtube className="w-3.5 h-3.5 fill-current" />
                       </a>
@@ -391,15 +399,15 @@ export const CourseCatalogView: React.FC<CourseCatalogViewProps> = ({
                     {isTierAccessible ? (
                       <button
                         onClick={() => onSelectCourseLesson(course, course.lessons[0])}
-                        className="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all cursor-pointer hover:shadow-blue-500/20"
+                        className="px-3.5 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all cursor-pointer border border-slate-800 hover:border-amber-400"
                       >
-                        <Play className="w-3 h-3 fill-current" />
-                        Watch & Code
+                        <Play className="w-3 h-3 fill-current text-amber-400" />
+                        <span>Watch & Code</span>
                       </button>
                     ) : (
                       <button
                         onClick={onOpenPricing}
-                        className="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer"
+                        className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 shadow-sm transition-transform cursor-pointer"
                       >
                         <Lock className="w-3 h-3" />
                         Unlock

@@ -196,78 +196,98 @@ export const LiveClassView: React.FC<LiveClassViewProps> = ({
         {/* Left Column: Live Stream Player + Scratchpad (7 cols) */}
         <div className="lg:col-span-7 space-y-6">
           {/* Live Video Stage */}
-          <div className="bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 shadow-md relative">
-            {/* Live Indicator Bar */}
-            <div className="bg-slate-950 px-4 py-2.5 flex items-center justify-between text-xs border-b border-slate-800">
-              <div className="flex items-center gap-2">
-                <span className="px-2 py-0.5 rounded bg-red-600 text-white font-bold text-[10px] uppercase flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse"></span>
-                  LIVE STREAM
-                </span>
-                <span className="text-slate-300 font-semibold truncate max-w-xs sm:max-w-md">
-                  {activeClass.title}
-                </span>
-              </div>
-              <div className="flex items-center gap-1.5 text-slate-400 text-xs">
-                <Users className="w-3.5 h-3.5 text-blue-400" />
-                <span className="font-mono">{activeClass.attendeesCount} watching</span>
-              </div>
-            </div>
+          <div className="relative group">
+            {/* Ambient Backlight Glow */}
+            <div className="absolute -inset-1 bg-gradient-to-r from-red-600/30 via-amber-500/20 to-blue-600/30 rounded-3xl blur-xl opacity-75 group-hover:opacity-100 transition duration-700 -z-10 pointer-events-none" />
 
-            {/* YouTube Stream Embed */}
-            <div className="relative aspect-video w-full bg-black">
-              <iframe
-                src={`https://www.youtube.com/embed/${activeClass.youtubeId}?autoplay=1&mute=0&rel=0&modestbranding=1`}
-                title={activeClass.title}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="w-full h-full border-0"
-              />
-
-              {/* Floating Reaction Emojis Overlay */}
-              <div className="absolute bottom-4 right-4 pointer-events-none flex flex-col gap-2 items-center">
-                {reactions.map((r) => (
-                  <div
-                    key={r.id}
-                    className="text-2xl animate-bounce duration-1000 transform transition-transform"
-                  >
-                    {r.emoji}
+            <div className="bg-slate-950 rounded-3xl overflow-hidden border border-slate-800 shadow-2xl relative">
+              {/* Live Indicator Bar */}
+              <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 px-4 py-3 flex items-center justify-between text-xs border-b border-slate-800/90">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span className="px-2.5 py-0.5 rounded-full bg-red-600 text-white font-extrabold text-[10px] uppercase tracking-wider flex items-center gap-1.5 shadow-xs">
+                    <span className="w-2 h-2 bg-white rounded-full animate-ping"></span>
+                    LIVE STREAM
+                  </span>
+                  <span className="text-slate-200 font-semibold truncate max-w-xs sm:max-w-md font-serif text-xs sm:text-sm">
+                    {activeClass.title}
+                  </span>
+                </div>
+                <div className="flex items-center gap-3 shrink-0">
+                  <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] font-mono text-emerald-400">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    1080p60 Ultra HD
                   </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Reaction Bar & Quick Actions */}
-            <div className="p-3 bg-slate-950 flex items-center justify-between border-t border-slate-800">
-              <div className="flex items-center gap-2">
-                <span className="text-[11px] font-semibold text-slate-400 hidden sm:inline">
-                  Live Reactions:
-                </span>
-                {['🔥', '👏', '⭐', '💡', '❤️', '🚀'].map((emoji) => (
-                  <button
-                    key={emoji}
-                    onClick={() => handleSendReaction(emoji)}
-                    className="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm transition-transform active:scale-125 cursor-pointer"
+                  <div className="flex items-center gap-1.5 text-slate-300 text-xs bg-slate-900/90 px-2.5 py-1 rounded-lg border border-slate-800">
+                    <Users className="w-3.5 h-3.5 text-amber-400" />
+                    <span className="font-mono font-bold text-amber-300">{activeClass.attendeesCount}</span>
+                  </div>
+                  <a
+                    href={`https://www.youtube.com/watch?v=${activeClass.youtubeId}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Watch live directly on YouTube"
+                    className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors"
                   >
-                    {emoji}
-                  </button>
-                ))}
+                    <Share2 className="w-3.5 h-3.5" />
+                  </a>
+                </div>
               </div>
 
-              {activeClass.scratchpadCode && (
-                <button
-                  onClick={() =>
-                    onOpenPlaygroundWithCode(
-                      activeClass.scratchpadCode || '',
-                      'javascript'
-                    )
-                  }
-                  className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
-                >
-                  <Code2 className="w-3.5 h-3.5" />
-                  <span>Open Code in Sandbox</span>
-                </button>
-              )}
+              {/* YouTube Stream Embed */}
+              <div className="relative aspect-video w-full bg-black">
+                <iframe
+                  src={`https://www.youtube.com/embed/${activeClass.youtubeId}?autoplay=1&mute=0&rel=0&modestbranding=1`}
+                  title={activeClass.title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  className="w-full h-full border-0"
+                />
+
+                {/* Floating Reaction Emojis Overlay */}
+                <div className="absolute bottom-4 right-4 pointer-events-none flex flex-col gap-2 items-center z-20">
+                  {reactions.map((r) => (
+                    <div
+                      key={r.id}
+                      className="text-2xl animate-bounce duration-1000 transform transition-transform filter drop-shadow-md"
+                    >
+                      {r.emoji}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Reaction Bar & Quick Actions */}
+              <div className="p-3.5 bg-slate-950 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80">
+                <div className="flex items-center gap-2">
+                  <span className="text-[11px] font-semibold text-slate-400 hidden sm:inline">
+                    Interactive Reactions:
+                  </span>
+                  {['🔥', '👏', '⭐', '💡', '❤️', '🚀', '🙌'].map((emoji) => (
+                    <button
+                      key={emoji}
+                      onClick={() => handleSendReaction(emoji)}
+                      className="px-2.5 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-sm transition-transform active:scale-130 cursor-pointer shadow-xs hover:border-amber-400/40"
+                    >
+                      {emoji}
+                    </button>
+                  ))}
+                </div>
+
+                {activeClass.scratchpadCode && (
+                  <button
+                    onClick={() =>
+                      onOpenPlaygroundWithCode(
+                        activeClass.scratchpadCode || '',
+                        'javascript'
+                      )
+                    }
+                    className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer shadow-sm"
+                  >
+                    <Code2 className="w-3.5 h-3.5" />
+                    <span>Open Code in Sandbox</span>
+                  </button>
+                )}
+              </div>
             </div>
           </div>
 

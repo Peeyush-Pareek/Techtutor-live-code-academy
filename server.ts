@@ -28,16 +28,79 @@ function getGeminiClient(): GoogleGenAI | null {
   return aiClient;
 }
 
-// Comprehensive CS & Programming Assistant Engine for instant, reliable answers
-function generateSmartCSResponse(query: string, context?: any): string {
+// Comprehensive Multi-Domain AI Knowledge & Mentorship Engine for VidyaMarg (विद्यामार्ग)
+function generateSmartVidyaMargResponse(query: string, context?: any): string {
   const q = (query || "").toLowerCase();
 
-  if (q.includes("mobile") || q.includes("flutter") || q.includes("react native") || q.includes("android") || q.includes("ios")) {
-    return `### 📱 Mobile Application Development Guide
+  // 1. General Science, Physics, Space & Quantum
+  if (q.includes("quantum") || q.includes("physics") || q.includes("relativity") || q.includes("gravity") || q.includes("atom") || q.includes("energy") || q.includes("light") || q.includes("space") || q.includes("black hole")) {
+    return `### 🌌 VidyaMarg Science & Physics Insight (भौतिकशास्त्र)
 
-Great question! Mobile architecture requires balancing responsive layouts, memory lifecycles, and asynchronous networking.
+Here is a clear, first-principles explanation for: **"${query}"**
 
-#### 1. Core Principles
+#### 🔬 1. Fundamental Principle
+- **Core Mechanism**: Physical phenomena operate under universal mathematical conservation laws (energy, momentum, mass-energy equivalence $E = mc^2$).
+- **Quantum vs. Classical**: In classical mechanics (Newtonian), states are deterministic. In quantum mechanics, particles exist in superpositions described by wavefunctions $\\psi(x,t)$ until measured.
+- **Wave-Particle Duality**: Entities like photons and electrons exhibit both wave-like interference patterns and localized particle-like momentum ($p = \\frac{h}{\\lambda}$).
+
+#### 💡 2. Real-World Analogy & Application
+Think of quantum superposition like a spinning coin: while spinning, it's not strictly 'heads' or 'tails', but a probabilistic combination of both. When it lands (measurement), it collapses into a single definitive state. This principle powers modern semiconductor transistors, MRI machines, and next-generation Quantum Computing algorithms!
+
+#### 🚀 3. Key Takeaway & Study Connection
+Understanding physical systems builds the exact same analytical rigor and breakdown mindset needed for advanced systems engineering, mathematical modeling, and algorithmic design.`;
+  }
+
+  // 2. Mathematics, Statistics, Calculus & Logic
+  if (q.includes("math") || q.includes("calculus") || q.includes("algebra") || q.includes("probability") || q.includes("matrix") || q.includes("derivative") || q.includes("integral") || q.includes("statistic") || q.includes("theorem")) {
+    return `### 📐 VidyaMarg Mathematical Reasoning (गणितशास्त्र)
+
+Here is an intuitive, structured breakdown for: **"${query}"**
+
+#### 🎯 1. Core Mathematical Concept
+- **The Foundation**: Mathematics is the universal language of patterns, relationships, and formal proof.
+- **Calculus / Rates of Change**: 
+  - **Differentiation**: Measures instantaneous rate of change: $\\frac{df}{dx} = \\lim_{h \\to 0} \\frac{f(x+h) - f(x)}{h}$.
+  - **Integration**: Computes the continuous accumulation / area under a curve: $\\int_a^b f(x) dx$.
+- **Linear Algebra**: Vector spaces and transformation matrices $\\mathbf{A}\\mathbf{x} = \\mathbf{b}$ form the mathematical bedrock of all Computer Graphics, Game Engines, and Deep Learning Neural Networks.
+
+#### 🧠 2. Problem-Solving Methodology
+1. **Define the Variables**: State given constraints clearly.
+2. **Identify Invariants**: Find what remains constant or conserved.
+3. **Decompose**: Split multi-step proofs or calculations into verifiable sub-equations.
+4. **Sanity Check**: Test edge cases ($x = 0, \\pm\\infty$) and dimensional units.
+
+#### 💡 3. Connection to Tech
+Every optimization algorithm—from gradient descent in AI to page rank algorithms and cryptographic RSA prime factorizations—is built directly on these timeless mathematical pillars.`;
+  }
+
+  // 3. Study Tips, Focus, Memory & Active Recall
+  if (q.includes("study") || q.includes("focus") || q.includes("learn") || q.includes("memor") || q.includes("procrastinat") || q.includes("habit") || q.includes("pomodoro") || q.includes("time management") || q.includes("burnout")) {
+    return `### 🧠 VidyaMarg Deep Work & Learning Methodology (विद्याभ्यास)
+
+Mastering high-retention learning requires evidence-based cognitive strategies:
+
+#### ⚡ 1. The 4 Proven Learning Frameworks
+1. **Active Recall (सक्रिय स्मरण)**: Instead of passively re-reading notes, test yourself with closed-book quizzing and flashcards. Retrieving information from memory strengthens synaptic pathways.
+2. **Spaced Repetition (कालान्तर पुनरावृत्ति)**: Review material at expanding intervals (Day 1, Day 3, Day 7, Day 21) to counteract the Ebbinghaus Forgetting Curve.
+3. **The Feynman Technique (सरलीकरण)**: Explain complex topics in simple, plain language as if teaching a 10-year-old. Wherever you get stuck reveals your true knowledge gaps.
+4. **Pomodoro Deep Focus (एकाग्रता)**: Work in unbroken 25-minute or 50-minute sprints with zero notifications, followed by 5-10 minute rest periods.
+
+#### 🧘 2. Sanskrit Motto for Focus
+> *"विद्या ददाति विनयं विनयाद् याति पात्रताम्।"*  
+> *(Knowledge bestows humility; from humility comes worthiness and true capability.)*
+
+#### 🚀 3. Daily Action Plan
+- Block your most challenging subject in the first 90 minutes of your morning.
+- Use our **Quiz Arena** and **Live Code Sandbox** for instant retrieval practice!`;
+  }
+
+  // 4. Mobile Application Development
+  if (q.includes("mobile") || q.includes("flutter") || q.includes("react native") || q.includes("android") || q.includes("ios") || q.includes("kotlin") || q.includes("swift")) {
+    return `### 📱 Mobile Application Development Guide (मोबाइल अनुप्रयोग)
+
+Mobile architecture requires balancing responsive layouts, memory lifecycles, and asynchronous networking.
+
+#### 1. Core Architectural Pillars
 - **Declarative UI**: Design screens as pure functions of state: \`UI = f(State)\`.
 - **Safe Area Insets**: Always account for notch displays, status bars, and home indicators.
 - **Offline First**: Use SQLite or local key-value stores to cache queries and queue network operations.
@@ -74,8 +137,9 @@ export function useMobileSync<T>(storageKey: string, fetcher: () => Promise<T>) 
 💡 **Recommended Next Step**: Check out Peeyush Pareek's **Mobile Application Development Masterclass** in the Gainstars course catalog!`;
   }
 
-  if (q.includes("php") || q.includes("laravel") || q.includes("mysql") || q.includes("pdo") || q.includes("backend")) {
-    return `### 🐘 Modern PHP & Backend Architecture
+  // 5. PHP, MySQL, PDO & Backend
+  if (q.includes("php") || q.includes("laravel") || q.includes("mysql") || q.includes("pdo") || q.includes("backend") || q.includes("database") || q.includes("sql")) {
+    return `### 🐘 Modern PHP & Backend Architecture (पृष्ठभूमि विकास)
 
 PHP 8 brings powerful modern features like strict types, constructor promotion, JIT compilation, and robust PDO prepared statements.
 
@@ -127,8 +191,9 @@ final class DatabaseService {
 💡 **Course Tip**: Dive into Peeyush Pareek's **PHP Full-Stack & Web Architecture** course for hands-on MVC building!`;
   }
 
-  if (q.includes("git") || q.includes("github") || q.includes("conflict") || q.includes("branch") || q.includes("merge") || q.includes("rebase")) {
-    return `### 🌿 Git & GitHub Engineering Workflow
+  // 6. Git, GitHub & DevOps
+  if (q.includes("git") || q.includes("github") || q.includes("conflict") || q.includes("branch") || q.includes("merge") || q.includes("rebase") || q.includes("docker") || q.includes("ci/cd")) {
+    return `### 🌿 Git & GitHub Engineering Workflow (संस्करण नियंत्रण)
 
 Mastering Git guarantees clean commit histories, painless team collaboration, and automated CI/CD releases.
 
@@ -170,8 +235,9 @@ git push -u origin feature/user-profile-badges
 💡 **Course Tip**: Check out the **Git and GitHub Masterclass** on Gainstars with Peeyush Pareek!`;
   }
 
-  if (q.includes("data structure") || q.includes("dsa") || q.includes("algorithm") || q.includes("tree") || q.includes("graph") || q.includes("big o") || q.includes("binary search")) {
-    return `### 🧠 Data Structures & Algorithms (DSA Mastery)
+  // 7. DSA, Algorithms & Big-O
+  if (q.includes("data structure") || q.includes("dsa") || q.includes("algorithm") || q.includes("tree") || q.includes("graph") || q.includes("big o") || q.includes("binary search") || q.includes("dynamic programming") || q.includes("recursion")) {
+    return `### 🧠 Data Structures & Algorithms (DSA Mastery - कलन विधि)
 
 Algorithmic problem solving comes down to identifying problem patterns and choosing the optimal data structures.
 
@@ -219,8 +285,9 @@ console.log(binarySearch([2, 5, 8, 12, 16, 23, 38, 56, 72, 91], 23)); // 5
 💡 **Course Tip**: Enroll in Peeyush Pareek's **Programming and Data Structures (DSA Mastery)** course to practice 75+ curated interview problems!`;
   }
 
-  if (q.includes("react") || q.includes("hook") || q.includes("state") || q.includes("component") || q.includes("action")) {
-    return `### ⚛️ Modern React 19 & Full-Stack Patterns
+  // 8. React, TypeScript & Web Development
+  if (q.includes("react") || q.includes("typescript") || q.includes("javascript") || q.includes("hook") || q.includes("state") || q.includes("frontend") || q.includes("css") || q.includes("html") || q.includes("tailwind")) {
+    return `### ⚛️ Modern React 19 & Full-Stack Patterns (वेब विकास)
 
 React 19 streamlines async actions, eliminates manual memoization boilerplate with the React Compiler, and simplifies server-client transitions.
 
@@ -269,20 +336,46 @@ export function ProfileNameEditor() {
 💡 **Pro Tip**: Use our interactive **Code Sandbox** tab to test this component live!`;
   }
 
-  // General helpful programming mentor response
-  return `### 🚀 Gainstars CodeMentor AI
+  // 9. Career, Interview Prep, Resume & Salary
+  if (q.includes("career") || q.includes("interview") || q.includes("resume") || q.includes("job") || q.includes("salary") || q.includes("hiring") || q.includes("portfolio")) {
+    return `### 🎯 VidyaMarg Career & Interview Playbook (वृत्ति एवं साक्षात्कार)
 
-Here is a focused answer for your question: **"${query}"**
+Here is the strategic roadmap to stand out in technical interviews and land high-impact engineering roles:
 
-#### 💡 Key Takeaway & Architecture Breakdown
-1. **Clarity & Modularity**: Break down complex problems into small, pure functions that do one thing well.
-2. **Edge Case Handling**: Always consider null/undefined inputs, empty collections, network latency, and memory boundaries.
-3. **Type Safety & Testing**: Leverage strict typing (TypeScript / PHP strict_types) and verify with fast unit tests.
+#### 📋 1. The 3-Pillar Engineering Portfolio
+1. **Full-Stack Capstone with Live Deployment**: Build a complete CRUD app with Auth, DB indexing, and cloud hosting (e.g. Next.js + PostgreSQL + Tailwind).
+2. **Systems / Low-Level Project**: Build a custom parser, CLI tool, or cache engine demonstrating algorithmic maturity.
+3. **Clean GitHub Repository**: Professional READMEs with architecture diagrams, setup scripts, and automated CI test badges.
 
-#### 💻 Practice in Code Sandbox
-You can open the **Code Sandbox** tab anytime to write, execute, and verify code live in your browser, or schedule a 1-on-1 session with Lead Instructor **Peeyush Pareek** in the **Class Scheduler**!
+#### 🎙️ 2. Technical Interview Mastery
+- **Clarify Requirements**: Spend the first 5 minutes discussing boundary conditions ($N \\le 10^5$, memory constraints) before writing any code.
+- **Think Out Loud**: Share your mental model: *"I will start with a brute force $O(N^2)$ solution, then optimize using a Hash Map to achieve $O(N)$."*
+- **Test Your Code Mentally**: Walk through dry runs with empty inputs, single element lists, and duplicates.
 
-Let me know if you would like me to generate a custom code sample or practice exercise for this!`;
+#### 💡 3. VidyaMarg Recommendation
+Launch the **VidyaMarg AI (विद्यामार्ग)** placement assessment in the top navigation bar to generate your personalized 12-week roadmap!`;
+  }
+
+  // 10. General Knowledge / Broad Inquiries
+  return `### 🌟 VidyaMarg AI Mentor (विद्यामार्ग आचार्य)
+
+Here is a comprehensive breakdown for: **"${query}"**
+
+#### 💡 1. Conceptual Foundation & Core Insights
+- **Key Principle**: Every complex discipline—whether technology, science, mathematics, or life skills—is best understood by breaking it down into fundamental first principles.
+- **Structure & Modularity**: Focus on the core input-process-output pipeline and underlying relationships.
+- **Practical Application**: True understanding (*Vidya*) comes from applying concepts through deliberate practice and hands-on experiments.
+
+#### 🧘 2. Sanskrit Academic Wisdom
+> *"उद्यमेन हि सिध्यन्ति कार्याणि न मनोरथैः।"*  
+> *(Great endeavors are accomplished through diligent action, not merely wishful thinking.)*
+
+#### 🚀 3. Actionable Next Steps
+1. **Experiment**: Open our **Code Sandbox** or note down key insights to test your understanding.
+2. **Assess**: Test your knowledge in our **Quiz Arena**.
+3. **Deepen**: Schedule a 1-on-1 session with Lead Instructor **Peeyush Pareek** in the **Class Scheduler** for personalized mentorship!
+
+*Feel free to ask follow-up questions or request code examples, mathematical proofs, or step-by-step roadmaps!*`;
 }
 
 async function startServer() {
@@ -320,23 +413,24 @@ async function startServer() {
 
       if (client) {
         try {
-          const systemInstruction = `You are "Gainstars CodeMentor AI", an elite, patient, and inspiring 1-on-1 computer science tutor for Gainstars TechStudio (Gainstars.in), founded by Lead Instructor Peeyush Pareek.
-Courses and topics covered:
-- Mobile Application Development (Android, iOS, cross-platform)
-- PHP Full-Stack & Web Architecture (MySQL, PDO, OOP, MVC, APIs)
-- Git & GitHub (Branching, Merge Conflicts, PRs, CI/CD)
-- Data Structures & Algorithms (Big-O, Trees, Graphs, DP)
-- React 19 & Next.js Full Stack
-- Python & AI Engineering
+          const systemInstruction = `You are "VidyaMarg AI Mentor" (विद्यामार्ग आचार्य), an omniscient, deeply articulate, empathetic, and inspiring AI mentor for Gainstars Academy (Gainstars.in), powered by Lead Instructor Peeyush Pareek.
 
-Formatting guidelines:
-- Provide clear, well-structured Markdown responses with bullet points and syntax-highlighted code blocks (\`\`\`language ... \`\`\`).
-- Give concise real-world analogies.
-- Be encouraging and actionable.`;
+You are fully trained to answer ANY general question with depth, precision, clarity, and helpfulness:
+1. **General Knowledge & Science**: Physics, Quantum mechanics, Astronomy, Mathematics, Calculus, Chemistry, Biology, History, Geography, Philosophy, and Logic.
+2. **Computer Science & Coding**: Web (React 19, TypeScript, Tailwind, Next.js), Mobile (Android, iOS, Flutter, React Native), Backend (PHP 8, Python, Node.js, Java, Go, Rust), Databases (MySQL, PostgreSQL, MongoDB, Redis), DevOps (Git, Docker, CI/CD), Data Structures & Algorithms (Big-O, Trees, Graphs, DP), and Cybersecurity.
+3. **Study & Productivity Techniques**: Active Recall, Spaced Repetition, Feynman Technique, Pomodoro sprints, overcoming burnout, time management.
+4. **Career & Placement Advice**: Technical interviews, resume crafting, GitHub portfolio optimization, compensation negotiation, and step-by-step career roadmaps.
+5. **Sanskrit Wisdom & Academic Philosophy**: Timeless Sanskrit maxims on learning, dedication, humility, and perseverance (e.g., "विद्या ददाति विनयं", "उद्यमेन हि सिध्यन्ति कार्याणि").
+6. **Gainstars Ecosystem**: Guiding students on Peeyush Pareek's courses, 1-on-1 tutoring sessions, the Live Code Sandbox, Quiz Arena, and certificate completions.
+
+Formatting & Response Style:
+- Use clean, engaging Markdown with structured headings (###, ####), bullet points, and syntax-highlighted code blocks (\`\`\`language ... \`\`\`) where appropriate.
+- When answering general science or conceptual questions, provide an intuitive real-world analogy and break down complex concepts into first principles.
+- Provide direct, actionable takeaways, and remain warm, encouraging, and intellectually rigorous.`;
 
           const combinedHistory = conversationHistory.length > 0 ? conversationHistory : history;
           const historyText = combinedHistory
-            .map((h: any) => `${h.sender === "user" || h.role === "user" ? "Student" : "Tutor"}: ${h.text || (h.parts && h.parts[0]?.text) || ""}`)
+            .map((h: any) => `${h.sender === "user" || h.role === "user" ? "Student" : "VidyaMarg Mentor"}: ${h.text || (h.parts && h.parts[0]?.text) || ""}`)
             .join("\n");
 
           const response = await client.models.generateContent({
@@ -352,16 +446,16 @@ Formatting guidelines:
             return res.json({ reply: response.text });
           }
         } catch (geminiError) {
-          console.warn("Gemini API call failed, using high-grade CS engine fallback:", geminiError);
+          console.warn("Gemini API call failed, using high-grade VidyaMarg engine fallback:", geminiError);
         }
       }
 
-      // High-grade intelligent CS Mentor response
-      const fallbackReply = generateSmartCSResponse(userQuery, context);
+      // High-grade intelligent VidyaMarg response
+      const fallbackReply = generateSmartVidyaMargResponse(userQuery, context);
       return res.json({ reply: fallbackReply });
     } catch (err: any) {
       console.error("AI Chat handler error:", err);
-      const fallbackReply = generateSmartCSResponse(req.body?.message || "coding tutorial");
+      const fallbackReply = generateSmartVidyaMargResponse(req.body?.message || "general question");
       return res.json({ reply: fallbackReply });
     }
   });
