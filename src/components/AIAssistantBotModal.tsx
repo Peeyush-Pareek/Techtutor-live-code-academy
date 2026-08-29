@@ -20,25 +20,32 @@ import { ChatMessage } from '../types';
 interface AIAssistantBotModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onOpenCourseAdvisor?: () => void;
 }
 
 export const AIAssistantBotModal: React.FC<AIAssistantBotModalProps> = ({
   isOpen,
   onClose,
+  onOpenCourseAdvisor,
 }) => {
+  const [activeTab, setActiveTab] = useState<'advisor' | 'debugger' | 'roadmap'>('advisor');
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: 'msg-1',
       sender: 'bot',
-      senderName: 'Gainstars CodeMentor AI',
-      text: `👋 Welcome to **Gainstars TechStudio**! I am your 24/7 AI Computer Science Mentor, trained on courses by **Peeyush Pareek**.
+      senderName: 'Astra AI Mentor',
+      text: `👋 Greetings! I am **Astra AI**, your Intelligent Course, Code & Career Mentor at **Gainstars Academy**.
 
-Ask me anything about:
-• 📱 **Mobile Application Development** (Android & iOS Architecture, Navigation, APIs)
-• 🐘 **PHP Full-Stack & Web Architecture** (PDO, OOP, MVC, Security, REST APIs)
-• 🌿 **Git & GitHub** (Branching, Merge Conflicts, PRs, GitHub Actions)
-• 🧠 **Data Structures & Algorithms** (Big-O, Trees, Graphs, Dynamic Programming)
-• ⚛️ **Modern React 19 & Python AI Agents**`,
+I am trained on the complete curriculum authored by **Peeyush Pareek** and industry engineering standards.
+
+### 🌟 How can I guide you today?
+• 🎯 **Select Best Course / Track**: Tell me your goals, and I'll match the optimal playlist and limited-access duration.
+• 📱 **Mobile Development**: Cross-platform architecture, navigation stacks, device APIs.
+• 🐘 **PHP Full-Stack**: MySQL PDO security, MVC design patterns, REST API endpoints.
+• 🌿 **Git & DevOps**: Branching strategies, resolving tricky merge conflicts, CI/CD.
+• 🧠 **DSA & Interview Prep**: Big-O complexity, Trees, Graphs, Dynamic Programming.
+
+*Try one of the quick prompts below or type your question!*`,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     },
   ]);
@@ -60,11 +67,11 @@ Ask me anything about:
   if (!isOpen) return null;
 
   const quickPrompts = [
-    { label: 'Mobile App Architecture', text: 'How do I structure cross-platform mobile apps for Android and iOS?' },
-    { label: 'PHP PDO Database Security', text: 'Show me how to connect to MySQL with PHP PDO prepared statements securely.' },
-    { label: 'Git Merge Conflicts', text: 'How do I resolve a Git merge conflict step-by-step without losing work?' },
-    { label: 'Binary Search & Big-O', text: 'Explain Binary Search algorithm with Big-O time and space complexity.' },
-    { label: 'React 19 Hooks', text: 'Explain React 19 useActionState hook with a complete practical code example.' },
+    { label: '🎯 Recommend Course for Me', text: 'I am a beginner wanting to become a full-stack & mobile developer. Recommend the best course roadmap for me.' },
+    { label: '📱 Mobile Navigation Stack', text: 'How do I structure tab navigation and stack navigation in cross-platform mobile apps?' },
+    { label: '🐘 PHP PDO Security', text: 'Show me how to connect to MySQL with PHP PDO prepared statements securely to prevent SQL injection.' },
+    { label: '🌿 Git Merge Conflicts', text: 'How do I resolve a Git merge conflict step-by-step without losing work?' },
+    { label: '🧠 DSA Two Sum O(N)', text: 'Explain the Two Sum problem solution with O(N) Hash Map in JavaScript.' },
   ];
 
   const copyToClipboard = (text: string, id: string) => {
@@ -95,6 +102,7 @@ Ask me anything about:
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message: query,
+          mode: activeTab,
           conversationHistory: messages.map((m) => ({
             role: m.sender === 'user' ? 'user' : 'model',
             parts: [{ text: m.text }],
@@ -109,13 +117,13 @@ Ask me anything about:
       }
 
       if (!replyText) {
-        replyText = `### 💡 Solution for: "${query}"\n\n1. **Core Concept**: Break your implementation into modular functions.\n2. **Type Safety**: Ensure strict typing and edge-case boundaries.\n3. **Practice**: Open the **Code Sandbox** or consult instructor **Peeyush Pareek** in the **Class Scheduler**!`;
+        replyText = `### 🌟 Astra AI Guidance: "${query}"\n\n1. **Core Recommendation**: Begin with foundational concepts in our **Mobile Application Development** or **PHP Full-Stack** tracks by Peeyush Pareek.\n2. **Best Practice**: Use timestamped video annotations in the course player to bookmark key patterns.\n3. **Practical Step**: Practice the starter code in the Code Sandbox or book a 1-on-1 session with instructor Peeyush Pareek in the Class Scheduler!`;
       }
 
       const aiReply: ChatMessage = {
         id: `ai-${Date.now()}`,
         sender: 'bot',
-        senderName: 'Gainstars CodeMentor AI',
+        senderName: 'Astra AI Mentor',
         text: replyText,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       };
@@ -126,8 +134,8 @@ Ask me anything about:
       const fallbackReply: ChatMessage = {
         id: `ai-err-${Date.now()}`,
         sender: 'bot',
-        senderName: 'Gainstars CodeMentor AI',
-        text: `### 🚀 Gainstars Mentorship Guide: "${query}"\n\n- **Modularity**: Always write decoupled code.\n- **Error Handling**: Use explicit try-catch blocks.\n- **Testing**: Test your logic live in the Gainstars Code Sandbox!`,
+        senderName: 'Astra AI Mentor',
+        text: `### 🌟 Astra AI Guidance for "${query}"\n\n- **Track Fit**: Based on current tech trends, our **Mobile Development** and **PHP Full-Stack** masterclasses offer high ROI.\n- **Clean Code Principle**: Always decouple business logic from presentation components.\n- **Next Step**: Click "Course Advisor" in the header to take a 2-minute personalized placement assessment!`,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       };
       setMessages((prev) => [...prev, fallbackReply]);
@@ -231,29 +239,80 @@ Ask me anything about:
         <div className="px-5 py-4 bg-gradient-to-r from-blue-600 via-indigo-600 to-slate-900 text-white flex items-center justify-between shadow-md">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-amber-300 shadow-inner">
-              <Bot className="w-5 h-5" />
+              <Sparkles className="w-5 h-5 text-amber-300 animate-pulse" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-sm sm:text-base font-bold text-white tracking-tight">
-                  Gainstars CodeMentor AI
+                  Astra AI Mentor
                 </h3>
                 <span className="text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                  Active
+                  Online
                 </span>
               </div>
               <p className="text-[11px] text-blue-100/80">
-                Trained on Peeyush Pareek YouTube Masterclasses (Gainstars.in)
+                AI Course Selector & Tech Career Advisor • Peeyush Pareek
               </p>
             </div>
           </div>
 
+          <div className="flex items-center gap-2">
+            {onOpenCourseAdvisor && (
+              <button
+                onClick={() => {
+                  onClose();
+                  onOpenCourseAdvisor();
+                }}
+                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-xs rounded-xl shadow-xs transition-colors cursor-pointer"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Course Advisor Quiz</span>
+              </button>
+            )}
+            <button
+              onClick={onClose}
+              className="p-2 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+
+        {/* Mode Selector Tabs */}
+        <div className="bg-slate-100/80 px-4 py-2 border-b border-slate-200 flex items-center gap-2 overflow-x-auto text-xs">
           <button
-            onClick={onClose}
-            className="p-2 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            onClick={() => setActiveTab('advisor')}
+            className={`px-3 py-1.5 rounded-lg font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
+              activeTab === 'advisor'
+                ? 'bg-blue-600 text-white shadow-xs'
+                : 'bg-white text-slate-600 hover:bg-slate-200/70 border border-slate-200'
+            }`}
           >
-            <X className="w-5 h-5" />
+            <Lightbulb className="w-3.5 h-3.5" />
+            <span>Course Matcher</span>
+          </button>
+          <button
+            onClick={() => setActiveTab('debugger')}
+            className={`px-3 py-1.5 rounded-lg font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
+              activeTab === 'debugger'
+                ? 'bg-blue-600 text-white shadow-xs'
+                : 'bg-white text-slate-600 hover:bg-slate-200/70 border border-slate-200'
+            }`}
+          >
+            <Code2 className="w-3.5 h-3.5" />
+            <span>Code & Debugging</span>
+          </button>
+          <button
+            onClick={() => setActiveTab('roadmap')}
+            className={`px-3 py-1.5 rounded-lg font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
+              activeTab === 'roadmap'
+                ? 'bg-blue-600 text-white shadow-xs'
+                : 'bg-white text-slate-600 hover:bg-slate-200/70 border border-slate-200'
+            }`}
+          >
+            <Cpu className="w-3.5 h-3.5" />
+            <span>Career Roadmap</span>
           </button>
         </div>
 

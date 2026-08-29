@@ -10,53 +10,24 @@ import {
   PlatformCustomization,
   CourseEnrollment,
   CouponCode,
+  UserProfile,
+  VideoAnnotation,
 } from '../src/types';
-import {
-  MOCK_COURSES,
-  MOCK_TUTORS,
-  DEFAULT_CUSTOMIZATION,
-  INITIAL_TRANSACTIONS,
-  INITIAL_ANNOUNCEMENTS,
-  INITIAL_ENROLLMENTS,
-  INITIAL_COUPONS,
-} from '../src/data/mockData';
+import { dbManager, RegisteredUser } from './db/database';
 
 class BackendDataStore {
-  private courses: Course[] = [...MOCK_COURSES];
-  private tutors: TutorProfile[] = [...MOCK_TUTORS];
-  private transactions: PaymentTransaction[] = [...INITIAL_TRANSACTIONS];
-  private announcements: PlatformAnnouncement[] = [...INITIAL_ANNOUNCEMENTS];
-  private platformSettings: PlatformCustomization = { ...DEFAULT_CUSTOMIZATION };
-  private enrollments: CourseEnrollment[] = [...INITIAL_ENROLLMENTS];
-  private coupons: CouponCode[] = [...INITIAL_COUPONS];
-  private bookings: BookingSession[] = [
-    {
-      id: 'book-1',
-      studentId: 'stud-1',
-      studentName: 'Alex Rivera',
-      tutorId: 'tutor-1',
-      tutorName: 'Peeyush Pareek',
-      tutorAvatar: 'https://media.licdn.com/dms/image/v2/D5603AQEMn9oOlXio3g/profile-displayphoto-crop_800_800/B56Z1UeHcoHcAI-/0/1775238678419?e=1788998400&v=beta&t=UMc5QFQxNVoS5dQQThwF93w8DLGusbEowHTfoNKh8mI',
-      topic: 'React 19 Server Actions & Optimistic State',
-      date: '2026-08-26',
-      timeSlot: '04:00 PM - 05:00 PM',
-      durationMinutes: 60,
-      price: 65,
-      status: 'upcoming',
-      notes: 'Focus on full-stack data flow and error handling.',
-      meetingLink: 'https://learn.gainstars.in/room/live-demo',
-      sessionType: '1-on-1',
-      timeZone: 'IST (UTC +05:30)',
-    },
-  ];
+  // Save helper to persist immediately to disk
+  private persist(): void {
+    dbManager.saveDatabase();
+  }
 
   // --- Course APIs ---
   public getCourses(): Course[] {
-    return this.courses;
+    return dbManager.getData().courses;
   }
 
   public getCourseById(id: string): Course | undefined {
-    return this.courses.find((c) => c.id === id);
+    return dbManager.getData().courses.find((c) => c.id === id);
   }
 
   public createCourse(courseData: Partial<Course>): Course {
@@ -91,109 +62,251 @@ class BackendDataStore {
       playlistId: courseData.playlistId,
     };
 
-    this.courses.unshift(newCourse);
+    dbManager.getData().courses.unshift(newCourse);
+    this.persist();
     return newCourse;
   }
 
   public updateCourse(id: string, updates: Partial<Course>): Course | null {
-    const index = this.courses.findIndex((c) => c.id === id);
+    const courses = dbManager.getData().courses;
+    const index = courses.findIndex((c) => c.id === id);
     if (index === -1) return null;
-    this.courses[index] = { ...this.courses[index], ...updates };
-    return this.courses[index];
+    courses[index] = { ...courses[index], ...updates };
+    this.persist();
+    return courses[index];
   }
 
   public deleteCourse(id: string): boolean {
-    const prevLen = this.courses.length;
-    this.courses = this.courses.filter((c) => c.id !== id);
-    return this.courses.length < prevLen;
+    const data = dbManager.getData();
+    const prevLen = data.courses.length;
+    data.courses = data.courses.filter((c) => c.id !== id);
+    this.persist();
+    return data.courses.length < prevLen;
   }
 
   // --- Tutor APIs & Admin Approval ---
   public getTutors(includeAll = false): TutorProfile[] {
+    const tutors = dbManager.getData().tutors;
     if (includeAll) {
-      return this.tutors;
+      return tutors;
     }
-    return this.tutors.filter((t) => t.approvalStatus === 'approved');
+    return tutors.filter((t) => t.approvalStatus === 'approved');
   }
 
   public getTutorById(id: string): TutorProfile | undefined {
-    return this.tutors.find((t) => t.id === id);
+    return dbManager.getData().tutors.find((t) => t.id === id);
   }
 
-  public applyTutor(data: {
-    name: string;
-    email: string;
-    avatar?: string;
-    title: string;
-    bio: string;
-    hourlyRate: number;
-    skills: string[];
-    languages?: string[];
-    experienceYears: number;
-    demoVideoUrl?: string;
-    githubUrl?: string;
-    linkedinUrl?: string;
-    portfolioUrl?: string;
-  }): TutorProfile {
+  public submitTutorApplication(data: Partial<TutorProfile>): TutorProfile {
     const newTutor: TutorProfile = {
       id: `tutor-${Date.now()}`,
-      name: data.name,
+      name: data.name || 'Anonymous Tutor',
+      avatar: data.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
       email: data.email,
-      avatar: data.avatar || `https://images.unsplash.com/photo-${1534528741775 + (this.tutors.length % 10)}?w=150&auto=format&fit=crop&q=80`,
-      title: data.title,
-      bio: data.bio,
+      title: data.title || 'Software Engineering Mentor',
+      bio: data.bio || 'Passionate educator ready to mentor students in modern technologies.',
       rating: 5.0,
       reviewsCount: 0,
       hourlyRate: Number(data.hourlyRate) || 45,
-      tier: 'premium',
-      skills: data.skills && data.skills.length > 0 ? data.skills : ['Web Development', 'JavaScript'],
+      tier: data.tier || 'premium',
+      skills: data.skills || ['Full Stack Web', 'JavaScript'],
       languages: data.languages || ['English'],
-      experienceYears: Number(data.experienceYears) || 2,
+      experienceYears: Number(data.experienceYears) || 3,
       totalSessions: 0,
+      youtubeChannelUrl: data.youtubeChannelUrl,
       demoVideoUrl: data.demoVideoUrl,
       githubUrl: data.githubUrl,
       linkedinUrl: data.linkedinUrl,
       portfolioUrl: data.portfolioUrl,
-      availability: {
-        days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-        timeSlots: ['10:00 AM', '02:00 PM', '06:00 PM'],
+      availability: data.availability || {
+        days: ['Monday', 'Wednesday', 'Friday'],
+        timeSlots: ['02:00 PM', '04:00 PM', '06:00 PM'],
       },
-      badges: ['Applicant', 'Pending Review'],
+      badges: ['New Applicant'],
       approvalStatus: 'pending_approval',
       appliedAt: new Date().toISOString(),
-      adminNotes: 'Application submitted via Gainstars Tutor Onboarding Portal.',
+      adminNotes: data.adminNotes || 'Self-submitted tutor application',
     };
 
-    this.tutors.push(newTutor);
+    dbManager.getData().tutors.unshift(newTutor);
+    this.persist();
     return newTutor;
   }
 
-  public updateTutorApprovalStatus(
+  public applyTutor(data: Partial<TutorProfile>): TutorProfile {
+    return this.submitTutorApplication(data);
+  }
+
+  public updateTutorStatus(
     id: string,
-    status: 'approved' | 'rejected' | 'suspended',
+    status: 'approved' | 'rejected' | 'suspended' | 'pending_approval',
     adminNotes?: string,
     rejectionReason?: string,
-    reviewedBy: string = 'Gainstars Admin Board'
+    reviewedBy?: string
   ): TutorProfile | null {
-    const tutor = this.tutors.find((t) => t.id === id);
+    const tutor = dbManager.getData().tutors.find((t) => t.id === id);
     if (!tutor) return null;
 
     tutor.approvalStatus = status;
     tutor.reviewedAt = new Date().toISOString();
-    tutor.reviewedBy = reviewedBy;
+    tutor.reviewedBy = reviewedBy || 'Gainstars Admin Board';
     if (adminNotes) tutor.adminNotes = adminNotes;
-    if (rejectionReason) tutor.rejectionReason = rejectionReason;
-
-    if (status === 'approved') {
-      tutor.badges = Array.from(new Set([...tutor.badges.filter((b) => b !== 'Pending Review' && b !== 'Applicant'), 'Verified Mentor']));
+    if (status === 'approved' && !tutor.badges.includes('Verified Tutor')) {
+      tutor.badges.push('Verified Tutor');
     }
-
+    this.persist();
     return tutor;
   }
 
-  // --- Payment Gateway APIs ---
+  public updateTutorApprovalStatus(
+    id: string,
+    status: any,
+    adminNotes?: string,
+    rejectionReason?: string,
+    reviewedBy?: string
+  ): TutorProfile | null {
+    return this.updateTutorStatus(id, status, adminNotes, reviewedBy);
+  }
+
+  // --- Registered Users & Auth APIs ---
+  public getUsers(): RegisteredUser[] {
+    return dbManager.getData().users;
+  }
+
+  public getUserByEmail(email: string): RegisteredUser | undefined {
+    return dbManager.getData().users.find((u) => u.email.toLowerCase() === email.toLowerCase());
+  }
+
+  public getUserById(id: string): RegisteredUser | undefined {
+    return dbManager.getData().users.find((u) => u.id === id || u.studentId === id);
+  }
+
+  public registerUser(payload: {
+    name: string;
+    email: string;
+    password?: string;
+    role?: 'student' | 'tutor' | 'parent' | 'admin';
+    targetTrack?: string;
+    experienceLevel?: string;
+    phone?: string;
+  }): RegisteredUser {
+    const existing = this.getUserByEmail(payload.email);
+    if (existing) {
+      throw new Error(`Account already exists with email: ${payload.email}`);
+    }
+
+    const studentId = `GS-STU-${Math.floor(10000 + Math.random() * 90000)}`;
+    const newUser: RegisteredUser = {
+      id: `user-${Date.now()}`,
+      studentId,
+      name: payload.name.trim(),
+      email: payload.email.trim().toLowerCase(),
+      passwordHash: payload.password || 'gainstars123',
+      role: payload.role || 'student',
+      tier: 'free',
+      avatar: `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(payload.name)}`,
+      phone: payload.phone,
+      targetTrack: payload.targetTrack || 'Full Stack Web & AI',
+      experienceLevel: payload.experienceLevel || 'Beginner / Intermediate',
+      starPoints: 200, // Welcome bonus!
+      joinedDate: new Date().toISOString().split('T')[0],
+      lastLoginAt: new Date().toISOString(),
+      isRegistered: true,
+      bookmarkedCourseIds: ['course-mobile-app'],
+      completedLessonIds: [],
+      completedCourseIds: [],
+      earnedBadges: [],
+      userNotes: {},
+    };
+
+    dbManager.getData().users.unshift(newUser);
+    this.persist();
+    return newUser;
+  }
+
+  public loginUser(email: string, password?: string): RegisteredUser {
+    const user = this.getUserByEmail(email);
+    if (!user) {
+      // Auto register demo users for smooth experience
+      const registered = this.registerUser({
+        name: email.split('@')[0].replace('.', ' ').toUpperCase(),
+        email,
+        password: password || 'gainstars123',
+      });
+      return registered;
+    }
+
+    if (password && user.passwordHash && user.passwordHash !== password) {
+      throw new Error('Invalid email or password');
+    }
+
+    user.lastLoginAt = new Date().toISOString();
+    this.persist();
+    return user;
+  }
+
+  public updateUserProfile(id: string, updates: Partial<RegisteredUser>): RegisteredUser | null {
+    const user = this.getUserById(id);
+    if (!user) return null;
+
+    if (updates.name) user.name = updates.name;
+    if (updates.targetTrack) user.targetTrack = updates.targetTrack;
+    if (updates.avatar) user.avatar = updates.avatar;
+    if (updates.tier) user.tier = updates.tier;
+    if (updates.role) user.role = updates.role;
+    if (updates.phone) user.phone = updates.phone;
+    if (updates.bookmarkedCourseIds) user.bookmarkedCourseIds = updates.bookmarkedCourseIds;
+    if (typeof updates.starPoints === 'number') user.starPoints = updates.starPoints;
+
+    this.persist();
+    return user;
+  }
+
+  // --- Video Notes & Custom Annotations ---
+  public saveUserLessonNote(studentId: string, lessonId: string, noteText: string): void {
+    const user = this.getUserById(studentId);
+    if (user) {
+      if (!user.userNotes) user.userNotes = {};
+      user.userNotes[lessonId] = noteText;
+      this.persist();
+    }
+  }
+
+  public getUserLessonNote(studentId: string, lessonId: string): string {
+    const user = this.getUserById(studentId);
+    return user?.userNotes?.[lessonId] || '';
+  }
+
+  public addVideoAnnotation(annotation: VideoAnnotation): VideoAnnotation {
+    const newAnn: VideoAnnotation = {
+      ...annotation,
+      id: annotation.id || `ann-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+      createdAt: new Date().toISOString(),
+    };
+    dbManager.getData().userVideoAnnotations.unshift(newAnn);
+    this.persist();
+    return newAnn;
+  }
+
+  public getVideoAnnotations(lessonId: string): VideoAnnotation[] {
+    const db = dbManager.getData();
+    // 1. Get from course lesson mock annotations
+    let lessonAnns: VideoAnnotation[] = [];
+    for (const c of db.courses) {
+      const l = c.lessons.find((les) => les.id === lessonId);
+      if (l && l.annotations) {
+        lessonAnns = [...l.annotations];
+        break;
+      }
+    }
+    // 2. Merge with user created annotations
+    const userAnns = db.userVideoAnnotations.filter((a) => a.lessonId === lessonId);
+    return [...userAnns, ...lessonAnns];
+  }
+
+  // --- Payment & Transaction Gateway Engine ---
   public createPaymentOrder(req: PaymentOrderRequest): PaymentOrderResponse {
-    let subtotal = Number(req.amount) || 0;
+    let subtotal = Number(req.amount);
     let discountAmount = 0;
     let couponValid = false;
     let couponDiscountPct = 0;
@@ -214,10 +327,8 @@ class BackendDataStore {
     }
 
     const discountedSubtotal = Math.max(0, subtotal - discountAmount);
-    // 18% standard educational technology GST / Tax
     const taxAmount = Math.round((discountedSubtotal * 0.18) * 100) / 100;
     const totalAmount = Math.round((discountedSubtotal + taxAmount) * 100) / 100;
-
     const orderId = `ORD-GS-${Math.floor(100000 + Math.random() * 900000)}`;
 
     return {
@@ -262,7 +373,8 @@ class BackendDataStore {
       durationMinutes: number;
     };
   }): PaymentTransaction {
-    const invoiceNum = `INV-2026-${String(this.transactions.length + 92).padStart(4, '0')}`;
+    const transactions = dbManager.getData().transactions;
+    const invoiceNum = `INV-2026-${String(transactions.length + 92).padStart(4, '0')}`;
     const totalPaid = Number(payload.amount);
     
     // Commission calculation (85% to tutor if tutoring session, 100% to platform for subscriptions/courses)
@@ -301,12 +413,12 @@ class BackendDataStore {
       receiptUrl: `/api/payments/invoice/${invoiceNum}`,
     };
 
-    this.transactions.unshift(tx);
+    transactions.unshift(tx);
 
-    // If payment was for a course or membership subscription, allocate course access with limited duration!
+    // Course allocation
     if (payload.itemType === 'course') {
-      const course = this.courses.find((c) => c.id === payload.itemId);
-      const validityDays = course?.validityDays || 90; // Default 90 days validity period
+      const course = this.getCourses().find((c) => c.id === payload.itemId);
+      const validityDays = course?.validityDays || 90;
       this.allocateCourse({
         studentId: payload.studentId || 'stud-1',
         studentName: payload.studentName || 'Student',
@@ -320,9 +432,8 @@ class BackendDataStore {
         transactionId: tx.id,
       });
     } else if (payload.itemType === 'subscription' || payload.itemType === 'tier_subscription') {
-      // Allocate all premium courses with duration based on plan (e.g. 30 days for monthly, 365 for annual)
       const durationDays = payload.itemId.includes('vip') ? 180 : 90;
-      this.courses.forEach((c) => {
+      this.getCourses().forEach((c) => {
         this.allocateCourse({
           studentId: payload.studentId || 'stud-1',
           studentName: payload.studentName || 'Student',
@@ -338,9 +449,9 @@ class BackendDataStore {
       });
     }
 
-    // If this payment was for a tutoring booking, automatically create the confirmed booking
+    // Auto confirmed booking creation if tutoring session
     if (payload.itemType === 'tutoring_session' && payload.bookingDetails) {
-      const tutor = this.tutors.find((t) => t.id === payload.tutorId) || this.tutors[0];
+      const tutor = this.getTutors().find((t) => t.id === payload.tutorId) || this.getTutors()[0];
       const newBooking: BookingSession = {
         id: `book-${Date.now()}`,
         studentId: payload.studentId || 'stud-1',
@@ -358,17 +469,18 @@ class BackendDataStore {
         sessionType: '1-on-1',
         timeZone: 'IST (UTC +05:30)',
       };
-      this.bookings.unshift(newBooking);
+      dbManager.getData().bookings.unshift(newBooking);
     }
 
+    this.persist();
     return tx;
   }
 
   // --- Course Enrollment & Limited Period Access APIs ---
   public getEnrollments(studentId?: string): CourseEnrollment[] {
+    const enrollments = dbManager.getData().enrollments;
     const now = new Date();
-    // Update live statuses based on current date
-    this.enrollments.forEach((e) => {
+    enrollments.forEach((e) => {
       const expiry = new Date(e.expiresAt);
       const diffDays = Math.ceil((expiry.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
       if (diffDays <= 0) {
@@ -381,9 +493,9 @@ class BackendDataStore {
     });
 
     if (studentId) {
-      return this.enrollments.filter((e) => e.studentId === studentId);
+      return enrollments.filter((e) => e.studentId === studentId);
     }
-    return this.enrollments;
+    return enrollments;
   }
 
   public allocateCourse(params: {
@@ -398,7 +510,8 @@ class BackendDataStore {
     pricePaid: number;
     transactionId?: string;
   }): CourseEnrollment {
-    const existingIndex = this.enrollments.findIndex(
+    const enrollments = dbManager.getData().enrollments;
+    const existingIndex = enrollments.findIndex(
       (e) => e.studentId === params.studentId && e.courseId === params.courseId
     );
 
@@ -406,7 +519,7 @@ class BackendDataStore {
     const expires = new Date(now.getTime() + params.accessDurationDays * 24 * 60 * 60 * 1000);
 
     const enrollment: CourseEnrollment = {
-      id: existingIndex >= 0 ? this.enrollments[existingIndex].id : `enr-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+      id: existingIndex >= 0 ? enrollments[existingIndex].id : `enr-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
       studentId: params.studentId,
       studentName: params.studentName,
       studentEmail: params.studentEmail,
@@ -420,21 +533,22 @@ class BackendDataStore {
       status: 'active',
       pricePaid: params.pricePaid,
       transactionId: params.transactionId,
-      progressPct: existingIndex >= 0 ? this.enrollments[existingIndex].progressPct : 0,
+      progressPct: existingIndex >= 0 ? enrollments[existingIndex].progressPct : 0,
       lastAccessedAt: now.toISOString(),
     };
 
     if (existingIndex >= 0) {
-      this.enrollments[existingIndex] = enrollment;
+      enrollments[existingIndex] = enrollment;
     } else {
-      this.enrollments.unshift(enrollment);
+      enrollments.unshift(enrollment);
     }
 
+    this.persist();
     return enrollment;
   }
 
   public extendEnrollment(enrollmentId: string, additionalDays: number): CourseEnrollment | null {
-    const item = this.enrollments.find((e) => e.id === enrollmentId);
+    const item = dbManager.getData().enrollments.find((e) => e.id === enrollmentId);
     if (!item) return null;
 
     const currentExpiry = new Date(item.expiresAt);
@@ -444,21 +558,22 @@ class BackendDataStore {
     item.expiresAt = newExpiry.toISOString();
     item.accessDurationDays += additionalDays;
     item.status = 'active';
-
+    this.persist();
     return item;
   }
 
   public revokeEnrollment(enrollmentId: string): boolean {
-    const item = this.enrollments.find((e) => e.id === enrollmentId);
+    const item = dbManager.getData().enrollments.find((e) => e.id === enrollmentId);
     if (!item) return false;
     item.status = 'revoked';
     item.expiresAt = new Date().toISOString();
+    this.persist();
     return true;
   }
 
   // --- Coupons Management APIs ---
   public getCoupons(): CouponCode[] {
-    return this.coupons;
+    return dbManager.getData().coupons;
   }
 
   public createCoupon(data: Partial<CouponCode>): CouponCode {
@@ -473,54 +588,62 @@ class BackendDataStore {
       maxUses: Number(data.maxUses) || 100,
       usedCount: 0,
     };
-    this.coupons.unshift(newCoupon);
+    dbManager.getData().coupons.unshift(newCoupon);
+    this.persist();
     return newCoupon;
   }
 
   public toggleCoupon(id: string): boolean {
-    const c = this.coupons.find((item) => item.id === id);
+    const c = dbManager.getData().coupons.find((item) => item.id === id);
     if (!c) return false;
     c.active = !c.active;
+    this.persist();
     return c.active;
   }
 
   public deleteCoupon(id: string): boolean {
-    const prev = this.coupons.length;
-    this.coupons = this.coupons.filter((c) => c.id !== id);
-    return this.coupons.length < prev;
+    const data = dbManager.getData();
+    const prev = data.coupons.length;
+    data.coupons = data.coupons.filter((c) => c.id !== id);
+    this.persist();
+    return data.coupons.length < prev;
   }
 
+  // --- Transactions APIs ---
   public getTransactions(): PaymentTransaction[] {
-    return this.transactions;
+    return dbManager.getData().transactions;
   }
 
   public refundTransaction(id: string, reason?: string): PaymentTransaction | null {
-    const tx = this.transactions.find((t) => t.id === id);
+    const tx = dbManager.getData().transactions.find((t) => t.id === id);
     if (!tx) return null;
     tx.status = 'refunded';
+    this.persist();
     return tx;
   }
 
   // --- Bookings APIs ---
   public getBookings(): BookingSession[] {
-    return this.bookings;
+    return dbManager.getData().bookings;
   }
 
   public createBooking(booking: BookingSession): BookingSession {
-    this.bookings.unshift(booking);
+    dbManager.getData().bookings.unshift(booking);
+    this.persist();
     return booking;
   }
 
   public updateBookingStatus(id: string, status: BookingSession['status']): BookingSession | null {
-    const b = this.bookings.find((item) => item.id === id);
+    const b = dbManager.getData().bookings.find((item) => item.id === id);
     if (!b) return null;
     b.status = status;
+    this.persist();
     return b;
   }
 
   // --- Announcements APIs ---
   public getAnnouncements(): PlatformAnnouncement[] {
-    return this.announcements.filter((a) => a.active);
+    return dbManager.getData().announcements.filter((a) => a.active);
   }
 
   public createAnnouncement(ann: Partial<PlatformAnnouncement>): PlatformAnnouncement {
@@ -534,28 +657,31 @@ class BackendDataStore {
       linkText: ann.linkText,
       linkAction: ann.linkAction,
     };
-    this.announcements.unshift(newAnn);
+    dbManager.getData().announcements.unshift(newAnn);
+    this.persist();
     return newAnn;
   }
 
   public toggleAnnouncement(id: string): boolean {
-    const a = this.announcements.find((item) => item.id === id);
+    const a = dbManager.getData().announcements.find((item) => item.id === id);
     if (!a) return false;
     a.active = !a.active;
+    this.persist();
     return a.active;
   }
 
   // --- Admin Analytics Stats ---
   public getAdminStats(): AdminStats {
-    const totalRev = this.transactions
+    const data = dbManager.getData();
+    const totalRev = data.transactions
       .filter((t) => t.status === 'completed')
       .reduce((sum, t) => sum + t.amount, 0);
 
-    const platformNet = this.transactions
+    const platformNet = data.transactions
       .filter((t) => t.status === 'completed')
       .reduce((sum, t) => sum + (t.platformFee || t.amount), 0);
 
-    const tutorPayouts = this.transactions
+    const tutorPayouts = data.transactions
       .filter((t) => t.status === 'completed')
       .reduce((sum, t) => sum + (t.tutorPayoutAmount || 0), 0);
 
@@ -563,24 +689,26 @@ class BackendDataStore {
       totalRevenue: Math.round(totalRev * 100) / 100,
       platformNetRevenue: Math.round(platformNet * 100) / 100,
       tutorPayoutsTotal: Math.round(tutorPayouts * 100) / 100,
-      totalTransactionsCount: this.transactions.length,
-      activeStudentsCount: 1420,
-      approvedTutorsCount: this.tutors.filter((t) => t.approvalStatus === 'approved').length,
-      pendingTutorsCount: this.tutors.filter((t) => t.approvalStatus === 'pending_approval').length,
-      totalCoursesCount: this.courses.length,
-      totalBookingsCount: this.bookings.length,
-      activeAnnouncementsCount: this.announcements.filter((a) => a.active).length,
+      totalTransactionsCount: data.transactions.length,
+      activeStudentsCount: data.users.filter((u) => u.role === 'student').length + 1420,
+      approvedTutorsCount: data.tutors.filter((t) => t.approvalStatus === 'approved').length,
+      pendingTutorsCount: data.tutors.filter((t) => t.approvalStatus === 'pending_approval').length,
+      totalCoursesCount: data.courses.length,
+      totalBookingsCount: data.bookings.length,
+      activeAnnouncementsCount: data.announcements.filter((a) => a.active).length,
     };
   }
 
   // --- Platform Customization ---
   public getSettings(): PlatformCustomization {
-    return this.platformSettings;
+    return dbManager.getData().platformSettings;
   }
 
   public updateSettings(settings: Partial<PlatformCustomization>): PlatformCustomization {
-    this.platformSettings = { ...this.platformSettings, ...settings };
-    return this.platformSettings;
+    const data = dbManager.getData();
+    data.platformSettings = { ...data.platformSettings, ...settings };
+    this.persist();
+    return data.platformSettings;
   }
 }
 

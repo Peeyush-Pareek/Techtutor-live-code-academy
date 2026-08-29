@@ -21,6 +21,22 @@ export interface VideoChapter {
   description?: string;
 }
 
+export interface VideoAnnotation {
+  id: string;
+  lessonId: string;
+  courseId: string;
+  timestamp: string; // e.g. "02:15"
+  seconds: number;
+  title: string;
+  description: string;
+  category: 'concept' | 'code_snippet' | 'pro_tip' | 'quiz_checkpoint' | 'key_takeaway' | 'user_note';
+  codeSnippet?: string;
+  codeLanguage?: string;
+  authorName?: string;
+  isUserCreated?: boolean;
+  createdAt?: string;
+}
+
 export interface Lesson {
   id: string;
   title: string;
@@ -30,6 +46,7 @@ export interface Lesson {
   tier: CourseTier;
   description: string;
   chapters: VideoChapter[];
+  annotations?: VideoAnnotation[];
   starterCode?: string;
   language?: string;
   notes?: string;
@@ -117,6 +134,13 @@ export interface CourseAdvisorRecommendation {
   prerequisites: string[];
   keyOutcomes: string[];
   recommendedTier: CourseTier;
+  sanskritName?: string;
+  sanskritMotto?: string;
+  sanskritMeaning?: string;
+  semesterMilestones?: { week: string; milestone: string; deliverable: string }[];
+  careerTrajectory?: { role: string; salaryBand: string; industryDemand: string };
+  capstoneProject?: { title: string; techStack: string[]; description: string };
+  course?: Course;
 }
 
 export interface TutorProfile {
@@ -406,6 +430,21 @@ export interface UserProfile {
   completedLessonIds: string[];
   completedCourseIds: string[];
   earnedBadges: CourseCompletionBadge[];
+  isRegistered?: boolean;
+  bookmarkedCourseIds?: string[];
+  authToken?: string;
+  phone?: string;
+  bio?: string;
+}
+
+export interface FlashcardItem {
+  id: string;
+  category: string;
+  topic: string;
+  question: string;
+  answer: string;
+  codeExample?: string;
+  difficulty: 'Easy' | 'Medium' | 'Hard';
 }
 
 export interface LiveClassQuestion {

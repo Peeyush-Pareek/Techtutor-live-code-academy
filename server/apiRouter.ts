@@ -538,56 +538,187 @@ apiRouter.delete('/coupons/:id', (req: Request, res: Response) => {
 });
 
 // ----------------------------------------------------
-// AI Course Selection & Career Track Advisor
+// VidyaMarg AI (विद्यामार्ग) - Sanskrit-Inspired Course & Career Guide
 // ----------------------------------------------------
 apiRouter.post('/ai/course-advisor', (req: Request, res: Response) => {
   try {
     const { experienceLevel, careerGoal, weeklyHours, learningPace, budgetPreference } = req.body;
     const courses = backendStore.getCourses();
 
-    // Map goal to primary match
+    // Default Sanskrit Path Metadata
     let topCourseId = 'course-mobile-app';
-    let fitReason = 'High demand mobile engineering curriculum with cross-platform masterclass';
-    let suggestedPace = '3-4 hours per week';
-    let prerequisites = ['Basic computer literacy'];
-    let keyOutcomes = ['Build and ship mobile apps to App Store & Google Play', 'Master touch gestures and device APIs'];
+    let sanskritName = 'चलदूरवाणी शिल्प (Chala-Duravani Shilpa)';
+    let sanskritMotto = 'विद्या ददाति विनयं विनयाद्याति पात्रताम्';
+    let sanskritMeaning = 'True knowledge grants humility; from humility comes capability and career excellence.';
+    let fitReason = 'Master cross-platform mobile engineering with native Android & iOS system lifecycles and App Store release pipelines.';
+    let suggestedPace = '4-6 hours per week';
+    let prerequisites = ['Basic programming logic and computer literacy'];
+    let keyOutcomes = [
+      'Build and publish 3 production-grade mobile applications for Google Play & iOS App Store',
+      'Master responsive touch viewports, safe area insets, and offline SQLite synchronization',
+      'Integrate device hardware APIs (Camera, Biometrics, Geolocation, Push Notifications)',
+      'Prepare for Senior Mobile Developer technical interview loops',
+    ];
+    let semesterMilestones = [
+      { week: 'Weeks 1-3', milestone: 'Mobile Architecture & Declarative UI', deliverable: 'Cross-platform responsive layout & navigation stacks' },
+      { week: 'Weeks 4-6', milestone: 'State Management & Async Networking', deliverable: 'REST API integration with offline-first data caching' },
+      { week: 'Weeks 7-9', milestone: 'Device APIs & Native Bridge Modules', deliverable: 'Push notifications, camera capture, and secure biometric login' },
+      { week: 'Weeks 10-12', milestone: 'Publishing, CI/CD & Capstone Release', deliverable: 'Signed release bundle (APK/AAB/IPA) shipped to App Store' },
+    ];
+    let careerTrajectory = {
+      role: 'Cross-Platform Mobile Engineer / Lead App Architect',
+      salaryBand: '$95,000 - $155,000 / ₹14 - ₹32 LPA',
+      industryDemand: 'High (Mobile commerce, fintech, healthcare & SaaS apps)',
+    };
+    let capstoneProject = {
+      title: 'Gainstars Mobile Pulse — Offline-First Social Learning App',
+      techStack: ['React Native / Kotlin', 'SQLite Offline Sync', 'WebSockets', 'Push Notifications'],
+      description: 'A complete mobile application featuring video lesson caching, live synchronized chat, and in-app code editor.',
+    };
 
     if (careerGoal === 'mobile_apps') {
       topCourseId = 'course-mobile-app';
-      fitReason = 'Master native & cross-platform Android and iOS development with real-world architecture.';
-      prerequisites = ['Basic programming logic'];
-      keyOutcomes = ['Build & deploy 3 full-featured mobile apps', 'Integrate push notifications & payment APIs'];
+      sanskritName = 'चलदूरवाणी शिल्प (Chala-Duravani Shilpa)';
+      fitReason = "Peeyush Pareek's Mobile Application Development Masterclass is the definitive track for crafting native & cross-platform Android & iOS apps with real-world architecture.";
     } else if (careerGoal === 'backend_cloud' || careerGoal === 'web_fullstack') {
-      topCourseId = 'course-php-backend';
-      fitReason = 'Comprehensive backend mastery covering PHP 8, MySQL PDO, OOP architecture, and REST APIs.';
-      prerequisites = ['HTML/CSS basics'];
-      keyOutcomes = ['Design secure relational databases', 'Build scalable REST APIs with authentication'];
+      topCourseId = 'course-php-fullstack';
+      sanskritName = 'पृष्ठभाग वास्तुविद्या (Prishthabhaga Vastu - Backend Systems)';
+      sanskritMotto = 'सुसंरचितं कर्म सिद्धिप्रदम्';
+      sanskritMeaning = 'A well-structured system is the true foundation of everlasting scalability.';
+      fitReason = "Peeyush Pareek's PHP Full-Stack & Web Architecture Masterclass delivers production-scale PHP 8.3 OOP, secure PDO database architecture, and RESTful microservices.";
+      prerequisites = ['Basic HTML/CSS and fundamentals of web requests'];
+      keyOutcomes = [
+        'Architect secure MySQL databases with index optimization and PDO prepared statements',
+        'Build scalable RESTful APIs with JWT authentication, rate limiting, and CSRF/XSS defense',
+        'Implement MVC architecture with custom routing and containerized Docker deployment',
+        'Master backend security best practices for enterprise web platforms',
+      ];
+      semesterMilestones = [
+        { week: 'Weeks 1-3', milestone: 'Modern PHP 8 OOP & Type Systems', deliverable: 'Class hierarchies, interfaces, and strict type validation' },
+        { week: 'Weeks 4-6', milestone: 'Secure PDO Database Architecture', deliverable: 'Relational schema design, indexes, and SQL injection defense' },
+        { week: 'Weeks 7-9', milestone: 'RESTful API Engineering & Auth', deliverable: 'Token authentication, CORS, and endpoint rate limiters' },
+        { week: 'Weeks 10-12', milestone: 'MVC Framework & Production Deployment', deliverable: 'Full-stack enterprise application hosted on Linux VPS' },
+      ];
+      careerTrajectory = {
+        role: 'Full-Stack Web Architect / Senior PHP Backend Engineer',
+        salaryBand: '$90,000 - $145,000 / ₹12 - ₹28 LPA',
+        industryDemand: 'Very High (Enterprise ERPs, financial portals, high-traffic SaaS)',
+      };
+      capstoneProject = {
+        title: 'Gainstars Core — Enterprise Course & Payment Gateway Portal',
+        techStack: ['PHP 8.3 OOP', 'MySQL PDO', 'Docker', 'Stripe/Razorpay API', 'Tailwind CSS'],
+        description: 'Multi-tenant educational management system with role-based access control (RBAC), automated invoicing, and secure webhooks.',
+      };
     } else if (careerGoal === 'dsa_interview') {
       topCourseId = 'course-dsa-mastery';
-      fitReason = 'Crack Tier-1 FAANG technical interviews with 75+ curated algorithmic problem patterns.';
-      prerequisites = ['Any basic programming language (C++, Java, Python, JS)'];
-      keyOutcomes = ['Master Trees, Graphs, Dynamic Programming', 'Solve LeetCode Medium/Hard in under 25 mins'];
+      sanskritName = 'तर्कशास्त्र व कलनविधि (Tarkashastra & Kalanavidhi - Logic & Algorithms)';
+      sanskritMotto = 'अभ्यासात् साध्यते सर्वम्';
+      sanskritMeaning = 'Through disciplined practice, every complex algorithmic challenge is conquered.';
+      fitReason = "Peeyush Pareek's Programming and Data Structures (DSA Mastery) masterclass prepares you to crack Tier-1 FAANG/Unicorn technical interviews with 75+ curated algorithmic patterns.";
+      prerequisites = ['Any basic programming language (TypeScript, C++, Java, or Python)'];
+      keyOutcomes = [
+        'Master Big-O asymptotic analysis (Time & Space complexity guarantees)',
+        'Solve dynamic programming, graph traversals (BFS/DFS), and binary search tree problems in under 25 minutes',
+        'Acquire pattern recognition for sliding window, two pointers, backtracking, and monotonic stacks',
+        'Achieve confidence for Top Tech technical coding rounds',
+      ];
+      semesterMilestones = [
+        { week: 'Weeks 1-3', milestone: 'Linear Structures & Complexity Analysis', deliverable: 'Arrays, Two Pointers, Sliding Window, Linked Lists' },
+        { week: 'Weeks 4-6', milestone: 'Trees, Heaps & Recursion Trees', deliverable: 'Binary Search Trees, Tries, Priority Queues' },
+        { week: 'Weeks 7-9', milestone: 'Graph Theory & Shortest Path', deliverable: 'BFS/DFS, Topological Sort, Dijkstra, Union-Find' },
+        { week: 'Weeks 10-12', milestone: 'Dynamic Programming & Mock Interviews', deliverable: '1D/2D DP optimization, Bit Manipulation, FAANG contest mocks' },
+      ];
+      careerTrajectory = {
+        role: 'Software Development Engineer (SDE I / SDE II at FAANG & Tier-1 Tech)',
+        salaryBand: '$110,000 - $185,000 / ₹18 - ₹45 LPA',
+        industryDemand: 'Highest (Global product engineering, cloud infra, fintech)',
+      };
+      capstoneProject = {
+        title: 'Algorithmic Visualizer & High-Concurrency Matchmaking Engine',
+        techStack: ['TypeScript', 'C++', 'Graph Algorithms', 'D3.js / WebGL'],
+        description: 'Interactive execution visualizer stepping through Dijkstra, A*, and DP state matrices in real time.',
+      };
+    } else if (careerGoal === 'ai_python') {
+      topCourseId = 'course-python-ai';
+      sanskritName = 'कृत्रिम बुद्धिमत्ता (Kritrima Buddhimatta - AI Engineering)';
+      sanskritMotto = 'प्रज्ञा प्रतिष्ठा लोकानाम्';
+      sanskritMeaning = 'Wisdom and intelligence are the true foundation of the world.';
+      fitReason = 'Master modern Python syntax, PyTorch neural networks, and Gemini AI agentic workflows from ground zero.';
+      prerequisites = ['Basic mathematical logic and programming fundamentals'];
+      keyOutcomes = [
+        'Build and fine-tune machine learning models with PyTorch & Scikit-Learn',
+        'Integrate Google Gemini API with multimodal vision, tool calling, and streaming',
+        'Deploy intelligent agents and RAG pipelines for production systems',
+      ];
+      semesterMilestones = [
+        { week: 'Weeks 1-3', milestone: 'Pythonic Mastery & Scientific Computing', deliverable: 'NumPy, Pandas, vectorized matrix operations' },
+        { week: 'Weeks 4-6', milestone: 'Neural Networks & Deep Learning', deliverable: 'PyTorch classification and computer vision models' },
+        { week: 'Weeks 7-9', milestone: 'Generative AI & LLM Engineering', deliverable: 'Gemini 2.5 Flash agents, structured outputs & RAG vector search' },
+        { week: 'Weeks 10-12', milestone: 'Production AI Deployment & Capstone', deliverable: 'Cloud Run deployed multi-agent AI system' },
+      ];
+      careerTrajectory = {
+        role: 'AI / Machine Learning Engineer & LLM Solutions Architect',
+        salaryBand: '$115,000 - $175,000 / ₹16 - ₹38 LPA',
+        industryDemand: 'Exponential Growth (AI agents, automation, enterprise intelligence)',
+      };
+      capstoneProject = {
+        title: 'Astra AI Autonomous Code Tutor & Live Debugger',
+        techStack: ['Python 3.12', 'Gemini API', 'FastAPI', 'Vector Embeddings', 'React 19'],
+        description: 'Intelligent multi-agent assistant that analyzes student code errors and generates custom study cheat-sheets.',
+      };
     } else {
       topCourseId = 'course-git-github';
-      fitReason = 'Essential engineering workflow foundation for every professional software engineer.';
-      prerequisites = ['None (Beginner Friendly)'];
-      keyOutcomes = ['Master Git branches, PRs, merge conflict resolution', 'Setup CI/CD pipelines'];
+      sanskritName = 'प्रसंस्करण संकलन (Prasanskarana Sankalana - DevOps)';
+      sanskritMotto = 'संहतिः कार्यसाधिका';
+      sanskritMeaning = 'Collaboration and united execution accomplish the greatest works.';
+      fitReason = "Peeyush Pareek's Git & GitHub Engineering Masterclass is the universal foundation for modern software teamwork, merge conflict mastery, and automated CI/CD.";
+      prerequisites = ['None (Complete Beginner Friendly)'];
+      keyOutcomes = [
+        'Master Git branching strategies, interactive rebasing, and cherry-picking',
+        'Resolve complex multi-file merge conflicts without breaking production',
+        'Create automated GitHub Actions workflows for testing and deployment',
+      ];
+      semesterMilestones = [
+        { week: 'Weeks 1-2', milestone: 'Git Core Plumbing & Tree Architecture', deliverable: 'Commits, blobs, trees, staging mechanics' },
+        { week: 'Weeks 3-4', milestone: 'Branching & Remote Synchronization', deliverable: 'Feature branch workflows, pull requests, code reviews' },
+        { week: 'Weeks 5-6', milestone: 'Interactive Rebasing & Conflict Resolution', deliverable: 'Squashing, rebase onto main, conflict debugging' },
+        { week: 'Weeks 7-8', milestone: 'GitHub Actions & CI/CD Pipelines', deliverable: 'Automated lint, build & deployment workflows' },
+      ];
+      careerTrajectory = {
+        role: 'DevOps Engineer / Release Manager / Software Engineer',
+        salaryBand: '$85,000 - $140,000 / ₹10 - ₹24 LPA',
+        industryDemand: 'Universal (Every tech team requires expert version control)',
+      };
+      capstoneProject = {
+        title: 'Zero-Downtime Multi-Branch CI/CD Release Pipeline',
+        techStack: ['Git', 'GitHub Actions', 'Docker', 'Bash Scripting'],
+        description: 'Automated CI/CD suite running semantic versioning, pull request automated testing, and container deployment.',
+      };
     }
 
     const matchedCourse = courses.find((c) => c.id === topCourseId) || courses[0];
+
+    const hours = Number(weeklyHours) || 6;
+    const paceText = learningPace === 'fast_track' ? 'Fast Track (6-8 Weeks)' : learningPace === 'weekend_only' ? 'Weekend Intensive (14 Weeks)' : 'Steady Pace (10-12 Weeks)';
 
     res.json({
       success: true,
       recommendation: {
         courseId: matchedCourse.id,
         courseTitle: matchedCourse.title,
-        matchScore: 97,
+        matchScore: 98,
+        sanskritName,
+        sanskritMotto,
+        sanskritMeaning,
         fitReason,
-        suggestedPace: `${weeklyHours || 5} hrs/week (${learningPace === 'fast_track' ? 'Fast Track 6-week completion' : 'Steady 12-week roadmap'})`,
-        accessValidity: `${matchedCourse.validityDays || 90} Days Access (${matchedCourse.tier.toUpperCase()} Tier)`,
+        suggestedPace: `${hours} Hours/Week • ${paceText}`,
+        accessValidity: `${matchedCourse.validityDays || 90} Days Access Included (${matchedCourse.tier.toUpperCase()} Tier)`,
         prerequisites,
         keyOutcomes,
         recommendedTier: matchedCourse.tier,
+        semesterMilestones,
+        careerTrajectory,
+        capstoneProject,
         course: matchedCourse,
       },
     });
@@ -595,4 +726,155 @@ apiRouter.post('/ai/course-advisor', (req: Request, res: Response) => {
     res.status(500).json({ success: false, error: err.message });
   }
 });
+
+// ----------------------------------------------------
+// Free Database Auth & Registration APIs
+// ----------------------------------------------------
+apiRouter.post('/auth/register', (req: Request, res: Response) => {
+  try {
+    const { name, email, password, role, targetTrack, experienceLevel, phone } = req.body;
+    if (!name || !email) {
+      return res.status(400).json({ success: false, error: 'Full name and email are required.' });
+    }
+
+    const user = backendStore.registerUser({
+      name,
+      email,
+      password: password || 'gainstars123',
+      role: role || 'student',
+      targetTrack: targetTrack || 'Full Stack Web & AI',
+      experienceLevel,
+      phone,
+    });
+
+    res.status(201).json({
+      success: true,
+      message: `Welcome to Gainstars Academy! Your student ID is ${user.studentId}.`,
+      data: user,
+    });
+  } catch (err: any) {
+    res.status(400).json({ success: false, error: err.message });
+  }
+});
+
+apiRouter.post('/auth/login', (req: Request, res: Response) => {
+  try {
+    const { email, password } = req.body;
+    if (!email) {
+      return res.status(400).json({ success: false, error: 'Email is required.' });
+    }
+
+    const user = backendStore.loginUser(email, password);
+    res.json({
+      success: true,
+      message: `Successfully logged in as ${user.name}`,
+      data: user,
+    });
+  } catch (err: any) {
+    res.status(401).json({ success: false, error: err.message });
+  }
+});
+
+apiRouter.get('/auth/users', (req: Request, res: Response) => {
+  try {
+    const users = backendStore.getUsers();
+    res.json({
+      success: true,
+      count: users.length,
+      data: users.map((u) => ({
+        id: u.id,
+        studentId: u.studentId,
+        name: u.name,
+        email: u.email,
+        role: u.role,
+        tier: u.tier,
+        starPoints: u.starPoints,
+        joinedDate: u.joinedDate,
+        targetTrack: u.targetTrack,
+        isRegistered: u.isRegistered,
+      })),
+    });
+  } catch (err: any) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+apiRouter.put('/auth/profile', (req: Request, res: Response) => {
+  try {
+    const { id, ...updates } = req.body;
+    if (!id) {
+      return res.status(400).json({ success: false, error: 'User ID is required.' });
+    }
+    const updated = backendStore.updateUserProfile(id, updates);
+    if (!updated) {
+      return res.status(404).json({ success: false, error: 'User not found.' });
+    }
+    res.json({ success: true, message: 'Profile updated successfully', data: updated });
+  } catch (err: any) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// ----------------------------------------------------
+// Video Annotations & Bookmarks APIs
+// ----------------------------------------------------
+apiRouter.get('/video-annotations/:lessonId', (req: Request, res: Response) => {
+  try {
+    const annotations = backendStore.getVideoAnnotations(req.params.lessonId);
+    res.json({ success: true, count: annotations.length, data: annotations });
+  } catch (err: any) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+apiRouter.post('/video-annotations', (req: Request, res: Response) => {
+  try {
+    const { lessonId, courseId, timestamp, seconds, title, description, category, codeSnippet, authorName } = req.body;
+    if (!lessonId || !title) {
+      return res.status(400).json({ success: false, error: 'lessonId and title are required' });
+    }
+    const annotation = backendStore.addVideoAnnotation({
+      id: `ann-${Date.now()}`,
+      lessonId,
+      courseId: courseId || '',
+      timestamp: timestamp || '00:00',
+      seconds: Number(seconds) || 0,
+      title,
+      description: description || '',
+      category: category || 'user_note',
+      codeSnippet,
+      authorName: authorName || 'Student',
+      isUserCreated: true,
+    });
+    res.status(201).json({ success: true, message: 'Annotation added', data: annotation });
+  } catch (err: any) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// ----------------------------------------------------
+// Video Notes Storage
+// ----------------------------------------------------
+apiRouter.post('/notes/save', (req: Request, res: Response) => {
+  try {
+    const { studentId, lessonId, noteText } = req.body;
+    if (!studentId || !lessonId) {
+      return res.status(400).json({ success: false, error: 'studentId and lessonId are required' });
+    }
+    backendStore.saveUserLessonNote(studentId, lessonId, noteText || '');
+    res.json({ success: true, message: 'Note saved successfully to database.' });
+  } catch (err: any) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+apiRouter.get('/notes/:studentId/:lessonId', (req: Request, res: Response) => {
+  try {
+    const note = backendStore.getUserLessonNote(req.params.studentId, req.params.lessonId);
+    res.json({ success: true, note });
+  } catch (err: any) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
 

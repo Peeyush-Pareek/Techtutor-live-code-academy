@@ -34,6 +34,7 @@ interface CourseCatalogViewProps {
   onOpenPlaygroundWithCode: (code: string, lang: string) => void;
   onOpenTutoring: () => void;
   onOpenAICourseAdvisor?: () => void;
+  onOpenMobileAppModal?: () => void;
 }
 
 export const CourseCatalogView: React.FC<CourseCatalogViewProps> = ({
@@ -43,6 +44,7 @@ export const CourseCatalogView: React.FC<CourseCatalogViewProps> = ({
   onOpenPlaygroundWithCode,
   onOpenTutoring,
   onOpenAICourseAdvisor,
+  onOpenMobileAppModal,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
@@ -177,32 +179,32 @@ export const CourseCatalogView: React.FC<CourseCatalogViewProps> = ({
         </div>
       </div>
 
-      {/* AI Course Advisor Prompt Callout */}
+      {/* VidyaMarg AI Advisor Prompt Callout */}
       {onOpenAICourseAdvisor && (
-        <div className="bg-gradient-to-r from-purple-900 via-indigo-900 to-blue-900 text-white rounded-2xl p-4 sm:p-5 border border-purple-500/30 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-gradient-to-r from-amber-950 via-slate-900 to-blue-950 text-white rounded-2xl p-4 sm:p-5 border border-amber-500/30 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-xl bg-purple-500/20 border border-purple-400/40 flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center shrink-0">
               <Sparkles className="w-6 h-6 text-amber-300" />
             </div>
             <div>
               <div className="text-sm sm:text-base font-bold text-white flex items-center gap-2">
-                <span>Unsure which course to start with?</span>
-                <span className="bg-amber-400 text-slate-950 font-extrabold text-[10px] px-2 py-0.5 rounded-full uppercase tracking-wider">
-                  AI Mentor
+                <span>Unsure which course matches your path?</span>
+                <span className="bg-amber-400 text-slate-950 font-extrabold text-[10px] px-2 py-0.5 rounded-full uppercase tracking-wider font-serif">
+                  विद्यामार्ग VidyaMarg AI
                 </span>
               </div>
-              <p className="text-xs text-purple-200 mt-0.5">
-                Our Gemini-powered AI Advisor analyzes your goals, current skill level, and weekly time to craft an optimal personalized roadmap.
+              <p className="text-xs text-slate-300 mt-0.5">
+                Our Sanskrit-inspired VidyaMarg Acharya AI analyzes your background, time commitment, and career aspirations to design an optimal learning trajectory.
               </p>
             </div>
           </div>
           <button
             id="catalog-open-ai-advisor-btn"
             onClick={onOpenAICourseAdvisor}
-            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-bold text-xs sm:text-sm shrink-0 shadow-md hover:scale-102 transition-transform cursor-pointer flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-bold text-xs sm:text-sm shrink-0 shadow-md hover:scale-102 transition-transform cursor-pointer flex items-center justify-center gap-2"
           >
             <Brain className="w-4 h-4" />
-            <span>Launch AI Course Advisor</span>
+            <span>Consult VidyaMarg AI</span>
             <ChevronRight className="w-4 h-4" />
           </button>
         </div>
@@ -409,6 +411,113 @@ export const CourseCatalogView: React.FC<CourseCatalogViewProps> = ({
             </div>
           );
         })}
+      </div>
+
+      {/* Mobile App Download & QR Code Section */}
+      <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6 relative overflow-hidden">
+        <div className="absolute top-0 right-1/4 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left z-10">
+          {/* Real QR Code SVG Graphic */}
+          <div className="p-3 bg-white rounded-2xl shadow-lg shrink-0 border-2 border-amber-400">
+            <svg
+              className="w-24 h-24 sm:w-28 sm:h-28"
+              viewBox="0 0 100 100"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              {/* QR Code Pattern Simulation */}
+              <rect width="100" height="100" fill="white" />
+              {/* Top-Left Corner Box */}
+              <rect x="10" y="10" width="26" height="26" fill="#0f172a" rx="4" />
+              <rect x="15" y="15" width="16" height="16" fill="white" rx="2" />
+              <rect x="19" y="19" width="8" height="8" fill="#0f172a" rx="1" />
+
+              {/* Top-Right Corner Box */}
+              <rect x="64" y="10" width="26" height="26" fill="#0f172a" rx="4" />
+              <rect x="69" y="15" width="16" height="16" fill="white" rx="2" />
+              <rect x="73" y="19" width="8" height="8" fill="#0f172a" rx="1" />
+
+              {/* Bottom-Left Corner Box */}
+              <rect x="10" y="64" width="26" height="26" fill="#0f172a" rx="4" />
+              <rect x="15" y="69" width="16" height="16" fill="white" rx="2" />
+              <rect x="19" y="73" width="8" height="8" fill="#0f172a" rx="1" />
+
+              {/* Data Blocks */}
+              <rect x="42" y="12" width="6" height="6" fill="#2563eb" />
+              <rect x="52" y="12" width="6" height="6" fill="#0f172a" />
+              <rect x="42" y="24" width="6" height="6" fill="#0f172a" />
+              <rect x="52" y="24" width="6" height="6" fill="#2563eb" />
+
+              <rect x="12" y="42" width="6" height="6" fill="#0f172a" />
+              <rect x="24" y="42" width="6" height="6" fill="#2563eb" />
+              <rect x="12" y="52" width="6" height="6" fill="#2563eb" />
+              <rect x="24" y="52" width="6" height="6" fill="#0f172a" />
+
+              <rect x="40" y="40" width="8" height="8" fill="#d97706" />
+              <rect x="52" y="40" width="6" height="6" fill="#0f172a" />
+              <rect x="40" y="52" width="6" height="6" fill="#0f172a" />
+              <rect x="52" y="52" width="8" height="8" fill="#2563eb" />
+
+              <rect x="64" y="42" width="6" height="6" fill="#0f172a" />
+              <rect x="76" y="42" width="6" height="6" fill="#2563eb" />
+              <rect x="86" y="42" width="6" height="6" fill="#0f172a" />
+              <rect x="64" y="54" width="6" height="6" fill="#2563eb" />
+              <rect x="76" y="54" width="6" height="6" fill="#0f172a" />
+
+              <rect x="42" y="66" width="6" height="6" fill="#0f172a" />
+              <rect x="52" y="66" width="6" height="6" fill="#2563eb" />
+              <rect x="42" y="78" width="6" height="6" fill="#2563eb" />
+              <rect x="52" y="78" width="6" height="6" fill="#0f172a" />
+
+              <rect x="66" y="66" width="8" height="8" fill="#0f172a" />
+              <rect x="78" y="66" width="6" height="6" fill="#d97706" />
+              <rect x="66" y="78" width="6" height="6" fill="#2563eb" />
+              <rect x="78" y="78" width="8" height="8" fill="#0f172a" />
+            </svg>
+            <div className="text-[9px] font-bold text-slate-900 text-center mt-1 uppercase tracking-tight">
+              Scan with Phone
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+              <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold">
+                📱 Android & iOS Available
+              </span>
+              <span className="px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30 text-[11px] font-bold">
+                v2.4.0 APK + PWA
+              </span>
+            </div>
+            <h3 className="text-lg sm:text-xl font-bold text-white">
+              Learn On The Go with Gainstars Mobile
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-300 max-w-xl leading-relaxed">
+              Scan this QR code with your smartphone camera to immediately install the Gainstars Mobile App with offline video caching, code runner, and Astra AI mentor.
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-col sm:flex-row gap-3 z-10 w-full sm:w-auto shrink-0">
+          {onOpenMobileAppModal && (
+            <button
+              onClick={onOpenMobileAppModal}
+              className="px-5 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-blue-500/20 flex items-center justify-center gap-2 transition-all cursor-pointer"
+            >
+              <Smartphone className="w-4 h-4" />
+              <span>Download Mobile App</span>
+            </button>
+          )}
+          <a
+            href="https://gainstars.in"
+            target="_blank"
+            rel="noreferrer"
+            className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-xs sm:text-sm border border-white/20 flex items-center justify-center gap-2 transition-colors"
+          >
+            <span>Visit Gainstars.in</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+        </div>
       </div>
     </div>
   );

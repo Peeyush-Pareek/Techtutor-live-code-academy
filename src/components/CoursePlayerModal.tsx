@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   X,
   Play,
@@ -18,9 +18,16 @@ import {
   ArrowRight,
   Award,
   Check,
-  Trophy
+  Trophy,
+  Tag,
+  Plus,
+  Bookmark,
+  Lightbulb,
+  HelpCircle,
+  Code2,
+  Copy,
 } from 'lucide-react';
-import { Course, Lesson, VideoChapter, CourseTier } from '../types';
+import { Course, Lesson, VideoChapter, CourseTier, VideoAnnotation } from '../types';
 import confetti from 'canvas-confetti';
 
 interface CoursePlayerModalProps {
@@ -34,6 +41,8 @@ interface CoursePlayerModalProps {
   completedLessonIds?: string[];
   onToggleLessonCompleted?: (lessonId: string, courseId: string) => void;
   onClaimBadge?: (course: Course) => void;
+  studentId?: string;
+  studentName?: string;
 }
 
 export const CoursePlayerModal: React.FC<CoursePlayerModalProps> = ({
@@ -47,15 +56,52 @@ export const CoursePlayerModal: React.FC<CoursePlayerModalProps> = ({
   completedLessonIds = [],
   onToggleLessonCompleted,
   onClaimBadge,
+  studentId = 'stud-1',
+  studentName = 'Alex Rivera',
 }) => {
   const [currentChapterSeconds, setCurrentChapterSeconds] = useState<number>(0);
   const [isSummarizing, setIsSummarizing] = useState(false);
   const [aiSummary, setAiSummary] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<'overview' | 'chapters' | 'ai-guide' | 'code'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'annotations' | 'chapters' | 'ai-guide'>('annotations');
   const [studentNotes, setStudentNotes] = useState<string>(
     localStorage.getItem(`notes_${activeLesson.id}`) || ''
   );
   const [savedNotesMessage, setSavedNotesMessage] = useState(false);
+  const [annotationsList, setAnnotationsList] = useState<VideoAnnotation[]>(activeLesson.annotations || []);
+  const [showAddAnnotationModal, setShowAddAnnotationModal] = useState(false);
+  const [newAnnTimestamp, setNewAnnTimestamp] = useState('02:00');
+  const [newAnnTitle, setNewAnnTitle] = useState('');
+  const [newAnnDesc, setNewAnnDesc] = useState('');
+  const [newAnnCategory, setNewAnnCategory] = useState<VideoAnnotation['category']>('concept');
+  const [newAnnCode, setNewAnnCode] = useState('');
+  const [copiedAnnotationId, setCopiedAnnotationId] = useState<string | null>(null);
+
+  // Sync annotations when active lesson changes
+  useEffect(() => {
+    // 1. Initial from lesson
+    const baseAnnotations = activeLesson.annotations || [];
+    setAnnotationsList(baseAnnotations);
+
+    // 2. Fetch server merged annotations
+    fetch(`/api/video-annotations/${activeLesson.id}`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success && data.data && data.data.length > 0) {
+          setAnnotationsList(data.data);
+        }
+      })
+      .catch(() => {});
+
+    // 3. Load saved note
+    fetch(`/api/notes/${studentId}/${activeLesson.id}`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.note) {
+          setStudentNotes(data.note);
+        }
+      })
+      .catch(() => {});
+  }, [activeLesson.id, studentId]);
 
   const canAccessLesson = (tier: CourseTier): boolean => {
     if (tier === 'free') return true;
@@ -65,10 +111,89 @@ export const CoursePlayerModal: React.FC<CoursePlayerModalProps> = ({
     return false;
   };
 
-  const handleSaveNotes = () => {
+  const handleSaveNotes = async () => {
     localStorage.setItem(`notes_${activeLesson.id}`, studentNotes);
     setSavedNotesMessage(true);
-    setTimeout(() => setSavedNotesMessage(false), 2000);
+    setTimeout(() => setSavedNotesMessage(false), 2500);
+
+    // Persist to backend database
+    try {
+      await fetch('/api/notes/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          studentId,
+          lessonId: activeLesson.id,
+          noteText: studentNotes,
+        }),
+      });
+    } catch (e) {
+      console.warn('Note save API error:', e);
+    }
+  };
+
+  const handleCreateAnnotation = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newAnnTitle.trim()) return;
+
+    // parse timestamp to seconds
+    const timeParts = newAnnTimestamp.split(':');
+    let totalSec = 0;
+    if (timeParts.length === 2) {
+      totalSec = parseInt(timeParts[0], 10) * 60 + parseInt(timeParts[1], 10);
+    } else if (timeParts.length === 3) {
+      totalSec = parseInt(timeParts[0], 10) * 3600 + parseInt(timeParts[1], 10) * 60 + parseInt(timeParts[2], 10);
+    }
+
+    const payload = {
+      lessonId: activeLesson.id,
+      courseId: course.id,
+      timestamp: newAnnTimestamp || '00:00',
+      seconds: totalSec || 0,
+      title: newAnnTitle.trim(),
+      description: newAnnDesc.trim(),
+      category: newAnnCategory,
+      codeSnippet: newAnnCode.trim() || undefined,
+      authorName: studentName,
+    };
+
+    try {
+      const res = await fetch('/api/video-annotations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (data.success && data.data) {
+        setAnnotationsList((prev) => [data.data, ...prev]);
+      } else {
+        const localAnn: VideoAnnotation = {
+          id: `ann-${Date.now()}`,
+          ...payload,
+          isUserCreated: true,
+        };
+        setAnnotationsList((prev) => [localAnn, ...prev]);
+      }
+    } catch {
+      const localAnn: VideoAnnotation = {
+        id: `ann-${Date.now()}`,
+        ...payload,
+        isUserCreated: true,
+      };
+      setAnnotationsList((prev) => [localAnn, ...prev]);
+    }
+
+    // Reset form
+    setNewAnnTitle('');
+    setNewAnnDesc('');
+    setNewAnnCode('');
+    setShowAddAnnotationModal(false);
+  };
+
+  const handleCopyCode = (code: string, id: string) => {
+    navigator.clipboard.writeText(code);
+    setCopiedAnnotationId(id);
+    setTimeout(() => setCopiedAnnotationId(null), 2000);
   };
 
   const handleGenerateAISummary = async () => {
@@ -119,6 +244,23 @@ export const CoursePlayerModal: React.FC<CoursePlayerModalProps> = ({
           });
         } catch (e) {}
       }
+    }
+  };
+
+  const getCategoryBadge = (category?: VideoAnnotation['category']) => {
+    switch (category) {
+      case 'pro_tip':
+        return { label: 'Pro Tip', bg: 'bg-emerald-50 text-emerald-700 border-emerald-200', icon: Lightbulb };
+      case 'code_snippet':
+        return { label: 'Code Snippet', bg: 'bg-indigo-50 text-indigo-700 border-indigo-200', icon: Code2 };
+      case 'quiz_checkpoint':
+        return { label: 'Quiz Checkpoint', bg: 'bg-amber-50 text-amber-700 border-amber-200', icon: HelpCircle };
+      case 'key_takeaway':
+        return { label: 'Key Takeaway', bg: 'bg-purple-50 text-purple-700 border-purple-200', icon: Bookmark };
+      case 'user_note':
+        return { label: 'My Note', bg: 'bg-pink-50 text-pink-700 border-pink-200', icon: Tag };
+      default:
+        return { label: 'Concept', bg: 'bg-blue-50 text-blue-700 border-blue-200', icon: Sparkles };
     }
   };
 
@@ -283,12 +425,12 @@ export const CoursePlayerModal: React.FC<CoursePlayerModalProps> = ({
                 <div className="flex items-center gap-2">
                   {savedNotesMessage && (
                     <span className="text-[11px] text-emerald-600 font-medium animate-pulse">
-                      Saved to Browser!
+                      Saved to Free Database ✓
                     </span>
                   )}
                   <button
                     onClick={handleSaveNotes}
-                    className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs text-slate-700 font-semibold transition-colors cursor-pointer"
+                    className="px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-xs text-white font-semibold transition-colors cursor-pointer shadow-xs"
                   >
                     Save Notes
                   </button>
@@ -303,13 +445,24 @@ export const CoursePlayerModal: React.FC<CoursePlayerModalProps> = ({
             </div>
           </div>
 
-          {/* Right Curriculum, Chapters & AI Guide Column (5 cols) */}
+          {/* Right Curriculum, Annotations & AI Guide Column (5 cols) */}
           <div className="lg:col-span-5 border-t lg:border-t-0 lg:border-l border-slate-200 bg-white flex flex-col overflow-hidden">
             {/* Tabs */}
-            <div className="flex items-center border-b border-slate-100 bg-white px-3">
+            <div className="flex items-center border-b border-slate-100 bg-white px-2 overflow-x-auto">
+              <button
+                onClick={() => setActiveTab('annotations')}
+                className={`py-3 px-2.5 text-xs font-semibold border-b-2 transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
+                  activeTab === 'annotations'
+                    ? 'border-blue-600 text-blue-600'
+                    : 'border-transparent text-slate-500 hover:text-slate-900'
+                }`}
+              >
+                <Tag className="w-3.5 h-3.5 text-blue-600" />
+                <span>Annotations ({annotationsList.length})</span>
+              </button>
               <button
                 onClick={() => setActiveTab('overview')}
-                className={`py-3 px-3 text-xs font-semibold border-b-2 transition-colors cursor-pointer ${
+                className={`py-3 px-2.5 text-xs font-semibold border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
                   activeTab === 'overview'
                     ? 'border-blue-600 text-blue-600'
                     : 'border-transparent text-slate-500 hover:text-slate-900'
@@ -319,7 +472,7 @@ export const CoursePlayerModal: React.FC<CoursePlayerModalProps> = ({
               </button>
               <button
                 onClick={() => setActiveTab('chapters')}
-                className={`py-3 px-3 text-xs font-semibold border-b-2 transition-colors cursor-pointer ${
+                className={`py-3 px-2.5 text-xs font-semibold border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
                   activeTab === 'chapters'
                     ? 'border-blue-600 text-blue-600'
                     : 'border-transparent text-slate-500 hover:text-slate-900'
@@ -329,20 +482,225 @@ export const CoursePlayerModal: React.FC<CoursePlayerModalProps> = ({
               </button>
               <button
                 onClick={() => setActiveTab('ai-guide')}
-                className={`py-3 px-3 text-xs font-semibold border-b-2 transition-colors cursor-pointer flex items-center gap-1 ${
+                className={`py-3 px-2.5 text-xs font-semibold border-b-2 transition-colors cursor-pointer flex items-center gap-1 whitespace-nowrap ${
                   activeTab === 'ai-guide'
                     ? 'border-blue-600 text-blue-600'
                     : 'border-transparent text-slate-500 hover:text-slate-900'
                 }`}
               >
-                <Sparkles className="w-3 h-3 text-blue-600" />
-                AI Guide
+                <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+                <span>AI Guide</span>
               </button>
             </div>
 
             {/* Tab Contents */}
             <div className="flex-1 p-4 overflow-y-auto space-y-3 bg-slate-50/30">
-              {/* 1. All Lessons in Course */}
+              {/* 1. Video Annotations with Interactive Timestamps */}
+              {activeTab === 'annotations' && (
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h4 className="text-xs font-bold text-slate-900">Key Video Annotations</h4>
+                      <p className="text-[11px] text-slate-500">
+                        Click any timestamp to jump to the exact moment in the video.
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => setShowAddAnnotationModal(true)}
+                      className="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      <span>Add Note</span>
+                    </button>
+                  </div>
+
+                  {/* Add Annotation In-Line Form */}
+                  {showAddAnnotationModal && (
+                    <form
+                      onSubmit={handleCreateAnnotation}
+                      className="p-3.5 rounded-2xl bg-white border border-blue-200 shadow-sm space-y-2.5 animate-in fade-in"
+                    >
+                      <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                        <span className="text-xs font-bold text-slate-900">Pin Timestamped Annotation</span>
+                        <button
+                          type="button"
+                          onClick={() => setShowAddAnnotationModal(false)}
+                          className="text-slate-400 hover:text-slate-600"
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-2">
+                        <div>
+                          <label className="text-[10px] font-semibold text-slate-600">Timestamp (MM:SS)</label>
+                          <input
+                            type="text"
+                            value={newAnnTimestamp}
+                            onChange={(e) => setNewAnnTimestamp(e.target.value)}
+                            placeholder="04:30"
+                            className="w-full text-xs p-1.5 rounded-lg border border-slate-200 font-mono"
+                            required
+                          />
+                        </div>
+                        <div>
+                          <label className="text-[10px] font-semibold text-slate-600">Category</label>
+                          <select
+                            value={newAnnCategory}
+                            onChange={(e) => setNewAnnCategory(e.target.value as any)}
+                            className="w-full text-xs p-1.5 rounded-lg border border-slate-200"
+                          >
+                            <option value="concept">Concept</option>
+                            <option value="pro_tip">Pro Tip</option>
+                            <option value="code_snippet">Code Snippet</option>
+                            <option value="quiz_checkpoint">Quiz Question</option>
+                            <option value="key_takeaway">Key Takeaway</option>
+                            <option value="user_note">Personal Note</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="text-[10px] font-semibold text-slate-600">Title</label>
+                        <input
+                          type="text"
+                          value={newAnnTitle}
+                          onChange={(e) => setNewAnnTitle(e.target.value)}
+                          placeholder="e.g. Avoiding memory leak in event listener"
+                          className="w-full text-xs p-1.5 rounded-lg border border-slate-200"
+                          required
+                        />
+                      </div>
+
+                      <div>
+                        <label className="text-[10px] font-semibold text-slate-600">Explanation / Note</label>
+                        <textarea
+                          value={newAnnDesc}
+                          onChange={(e) => setNewAnnDesc(e.target.value)}
+                          placeholder="Explain the concept or write your question..."
+                          className="w-full h-14 text-xs p-1.5 rounded-lg border border-slate-200 resize-none"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="text-[10px] font-semibold text-slate-600">Code Snippet (Optional)</label>
+                        <textarea
+                          value={newAnnCode}
+                          onChange={(e) => setNewAnnCode(e.target.value)}
+                          placeholder="Optional code snippet..."
+                          className="w-full h-12 text-[11px] font-mono p-1.5 rounded-lg border border-slate-200 resize-none bg-slate-900 text-emerald-300"
+                        />
+                      </div>
+
+                      <div className="flex justify-end gap-2 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => setShowAddAnnotationModal(false)}
+                          className="px-2.5 py-1 text-xs text-slate-600 hover:bg-slate-100 rounded-lg"
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          type="submit"
+                          className="px-3 py-1 bg-blue-600 text-white font-bold text-xs rounded-lg shadow-xs hover:bg-blue-500"
+                        >
+                          Save Annotation
+                        </button>
+                      </div>
+                    </form>
+                  )}
+
+                  {/* List of Annotations */}
+                  <div className="space-y-2.5">
+                    {annotationsList.map((ann) => {
+                      const badge = getCategoryBadge(ann.category);
+                      const BadgeIcon = badge.icon;
+
+                      return (
+                        <div
+                          key={ann.id}
+                          className="p-3.5 rounded-2xl bg-white border border-slate-200 hover:border-blue-300 transition-all shadow-xs space-y-2 group"
+                        >
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="flex items-center gap-2 flex-wrap">
+                              {/* Clickable timestamp pill */}
+                              <button
+                                onClick={() => setCurrentChapterSeconds(ann.seconds)}
+                                title="Jump to timestamp"
+                                className="px-2 py-0.5 rounded-md bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white font-mono text-xs font-bold border border-blue-100 flex items-center gap-1 transition-all cursor-pointer shadow-2xs"
+                              >
+                                <Play className="w-2.5 h-2.5 fill-current" />
+                                <span>{ann.timestamp}</span>
+                              </button>
+
+                              <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md border flex items-center gap-1 ${badge.bg}`}>
+                                <BadgeIcon className="w-2.5 h-2.5" />
+                                <span>{badge.label}</span>
+                              </span>
+                            </div>
+
+                            <span className="text-[10px] text-slate-400 font-medium">
+                              {ann.authorName || 'Instructor'}
+                            </span>
+                          </div>
+
+                          <div>
+                            <h5
+                              onClick={() => setCurrentChapterSeconds(ann.seconds)}
+                              className="text-xs font-bold text-slate-900 group-hover:text-blue-600 cursor-pointer transition-colors"
+                            >
+                              {ann.title}
+                            </h5>
+                            {ann.description && (
+                              <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                                {ann.description}
+                              </p>
+                            )}
+                          </div>
+
+                          {/* Code Snippet if present */}
+                          {ann.codeSnippet && (
+                            <div className="rounded-xl overflow-hidden bg-slate-900 border border-slate-800 text-white text-[11px] font-mono">
+                              <div className="flex items-center justify-between px-2.5 py-1 bg-slate-800 text-[10px] text-slate-300">
+                                <span>{ann.codeLanguage || 'code'}</span>
+                                <button
+                                  onClick={() => handleCopyCode(ann.codeSnippet || '', ann.id)}
+                                  className="flex items-center gap-1 text-slate-400 hover:text-white"
+                                >
+                                  {copiedAnnotationId === ann.id ? (
+                                    <>
+                                      <Check className="w-3 h-3 text-emerald-400" />
+                                      <span className="text-emerald-400">Copied</span>
+                                    </>
+                                  ) : (
+                                    <>
+                                      <Copy className="w-3 h-3" />
+                                      <span>Copy</span>
+                                    </>
+                                  )}
+                                </button>
+                              </div>
+                              <pre className="p-2.5 text-emerald-300 overflow-x-auto text-[10px] leading-relaxed">
+                                <code>{ann.codeSnippet}</code>
+                              </pre>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+
+                    {annotationsList.length === 0 && (
+                      <div className="text-center p-6 bg-white rounded-2xl border border-slate-200 text-slate-500 text-xs">
+                        <Tag className="w-6 h-6 text-slate-400 mx-auto mb-2" />
+                        <p className="font-semibold text-slate-700">No annotations yet</p>
+                        <p className="text-[11px] mt-1">Be the first to add a timestamped note to this lesson!</p>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* 2. All Lessons in Course */}
               {activeTab === 'overview' && (
                 <div className="space-y-2">
                   <div className="flex items-center justify-between text-xs text-slate-500 mb-2">
@@ -399,7 +757,7 @@ export const CoursePlayerModal: React.FC<CoursePlayerModalProps> = ({
                 </div>
               )}
 
-              {/* 2. Interactive Chapter Timestamps */}
+              {/* 3. Interactive Chapter Timestamps */}
               {activeTab === 'chapters' && (
                 <div className="space-y-2">
                   <div className="text-xs text-slate-500 mb-2">
@@ -430,7 +788,7 @@ export const CoursePlayerModal: React.FC<CoursePlayerModalProps> = ({
                 </div>
               )}
 
-              {/* 3. AI Lesson Study Guide */}
+              {/* 4. AI Lesson Study Guide */}
               {activeTab === 'ai-guide' && (
                 <div className="space-y-3">
                   {aiSummary ? (

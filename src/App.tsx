@@ -412,6 +412,7 @@ export default function App() {
             onOpenPlaygroundWithCode={handleOpenPlaygroundWithCode}
             onOpenTutoring={() => setActiveTab('scheduler')}
             onOpenAICourseAdvisor={() => setIsCourseAdvisorOpen(true)}
+            onOpenMobileAppModal={() => setIsMobileAppModalOpen(true)}
           />
         )}
 
@@ -549,6 +550,8 @@ export default function App() {
           completedLessonIds={completedLessonIds}
           onToggleLessonCompleted={handleToggleLessonCompleted}
           onClaimBadge={handleClaimOrViewBadge}
+          studentId={currentUser.studentId || 'stud-1'}
+          studentName={currentUser.name || 'Alex Rivera'}
         />
       )}
 
@@ -625,6 +628,7 @@ export default function App() {
       <AIAssistantBotModal
         isOpen={isAiBotOpen}
         onClose={() => setIsAiBotOpen(false)}
+        onOpenCourseAdvisor={() => setIsCourseAdvisorOpen(true)}
       />
 
       {/* User Profile & Gainstars Credentials Modal */}

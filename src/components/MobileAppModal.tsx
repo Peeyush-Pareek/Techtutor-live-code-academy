@@ -422,22 +422,35 @@ export const MobileAppModal: React.FC<MobileAppModalProps> = ({
                       </div>
                     </div>
 
-                    <div className="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-[10px] space-y-1">
-                      <div className="font-bold text-amber-400 flex items-center gap-1">
-                        <Zap className="w-3 h-3" />
-                        AI Coding Assistant
+                    <div className="p-2.5 rounded-xl bg-gradient-to-r from-amber-950/70 to-slate-900 border border-amber-500/40 text-[10px] space-y-1">
+                      <div className="font-bold text-amber-300 flex items-center justify-between">
+                        <span className="flex items-center gap-1 font-serif">
+                          <Sparkles className="w-3 h-3 text-amber-400" />
+                          VidyaMarg AI (विद्यामार्ग)
+                        </span>
+                        <span className="text-[9px] bg-amber-400 text-slate-950 font-bold px-1.5 py-0.2 rounded font-sans">
+                          ACHARYA
+                        </span>
                       </div>
-                      <p className="text-slate-400 text-[9px]">
-                        Ask real-time debugging questions or get course recommendations anywhere.
+                      <p className="text-slate-300 text-[9px]">
+                        Personalized career roadmap, Sanskrit milestones &amp; 24/7 video lesson Q&amp;A.
                       </p>
+                    </div>
+
+                    <div className="p-2 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between text-[10px]">
+                      <span className="text-slate-300 flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                        Video Annotations &amp; Notes
+                      </span>
+                      <span className="text-emerald-400 font-mono text-[9px]">Synced</span>
                     </div>
                   </div>
 
                   {/* Mobile Bottom Navigation Bar */}
                   <div className="px-4 py-2.5 bg-slate-900 border-t border-slate-800 flex justify-around text-[9px] text-slate-400">
                     <span className="text-blue-400 font-bold">Courses</span>
-                    <span>AI Mentor</span>
-                    <span>Tutors</span>
+                    <span className="text-amber-300 font-medium">VidyaMarg</span>
+                    <span>Live Class</span>
                     <span>Profile</span>
                   </div>
                 </div>

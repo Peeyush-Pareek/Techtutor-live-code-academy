@@ -102,10 +102,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               id="nav-top-ai-advisor-btn"
               onClick={onOpenAICourseAdvisor}
-              className="flex items-center gap-1 text-purple-300 hover:text-white font-semibold transition-colors cursor-pointer"
+              className="flex items-center gap-1 text-amber-300 hover:text-white font-semibold transition-colors cursor-pointer bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/30"
             >
-              <Sparkles className="w-3 h-3 text-purple-400" />
-              <span>AI Course Advisor</span>
+              <Sparkles className="w-3 h-3 text-amber-400" />
+              <span>VidyaMarg AI (विद्यामार्ग)</span>
             </button>
           )}
           {onOpenExportPublish && (
@@ -177,10 +177,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <button
                     id="nav-ai-advisor-btn"
                     onClick={onOpenAICourseAdvisor}
-                    className="text-xs xl:text-sm px-2.5 xl:px-3 py-1.5 rounded-lg transition-colors cursor-pointer font-medium flex items-center gap-1.5 bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100 shadow-2xs"
+                    className="text-xs xl:text-sm px-2.5 xl:px-3 py-1.5 rounded-lg transition-colors cursor-pointer font-medium flex items-center gap-1.5 bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 shadow-2xs"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-purple-600" />
-                    <span>AI Advisor</span>
+                    <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+                    <span>VidyaMarg AI</span>
                   </button>
                 )}
 

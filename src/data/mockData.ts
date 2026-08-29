@@ -357,6 +357,58 @@ export const MOCK_COURSES: Course[] = [
           { id: 'ch-m3', title: 'Responsive Viewports & Density Pixels', timestamp: '10:15', seconds: 615 },
           { id: 'ch-m4', title: 'Running Your First Mobile Component', timestamp: '16:40', seconds: 1000 },
         ],
+        annotations: [
+          {
+            id: 'ann-m1-1',
+            lessonId: 'mob-1',
+            courseId: 'course-mobile-app',
+            timestamp: '01:20',
+            seconds: 80,
+            title: 'Mobile Architecture Core Principle',
+            description: 'UI on mobile is always a pure function of state: UI = f(State). Never manipulate native view trees directly.',
+            category: 'concept',
+            authorName: 'Peeyush Pareek',
+          },
+          {
+            id: 'ann-m1-2',
+            lessonId: 'mob-1',
+            courseId: 'course-mobile-app',
+            timestamp: '05:15',
+            seconds: 315,
+            title: 'Safe Area Insets & Notch Handling',
+            description: 'Always use SafeAreaView or EdgeInsets to guard against status bars, dynamic islands, and home indicator gestures.',
+            category: 'pro_tip',
+            codeSnippet: `// Safe Area Inset Layout Pattern
+<SafeAreaView className="flex-1 bg-slate-900 pt-safe pb-safe">
+  <StatusBar barStyle="light-content" />
+  {children}
+</SafeAreaView>`,
+            codeLanguage: 'tsx',
+            authorName: 'Peeyush Pareek',
+          },
+          {
+            id: 'ann-m1-3',
+            lessonId: 'mob-1',
+            courseId: 'course-mobile-app',
+            timestamp: '11:40',
+            seconds: 700,
+            title: 'Density Pixels (dp) vs Physical Pixels',
+            description: 'Mobile screens vary from 1.5x to 4x pixel density. 1dp = 1px on a 160dpi screen (mdpi baseline).',
+            category: 'key_takeaway',
+            authorName: 'Peeyush Pareek',
+          },
+          {
+            id: 'ann-m1-4',
+            lessonId: 'mob-1',
+            courseId: 'course-mobile-app',
+            timestamp: '17:25',
+            seconds: 1045,
+            title: 'Quiz Checkpoint: State Reactivity',
+            description: 'Why do we avoid long-running blocking operations on the mobile UI thread (Main Thread)?',
+            category: 'quiz_checkpoint',
+            authorName: 'Gainstars Academic Team',
+          },
+        ],
         starterCode: `// Mobile App Component Starter (Cross-Platform View)
 import React, { useState } from 'react';
 
@@ -404,6 +456,44 @@ export default function MobileAppScreen() {
           { id: 'ch-m5', title: 'Navigation Stack Concepts', timestamp: '00:00', seconds: 0 },
           { id: 'ch-m6', title: 'Passing Route Parameters & State', timestamp: '08:20', seconds: 500 },
           { id: 'ch-m7', title: 'Deep Linking & Notification Handlers', timestamp: '18:10', seconds: 1090 },
+        ],
+        annotations: [
+          {
+            id: 'ann-m2-1',
+            lessonId: 'mob-2',
+            courseId: 'course-mobile-app',
+            timestamp: '02:30',
+            seconds: 150,
+            title: 'Stack vs Tab Navigation Pattern',
+            description: 'Use Tabs for primary top-level app views and Stacks for hierarchical drill-down detail flows.',
+            category: 'concept',
+            authorName: 'Peeyush Pareek',
+          },
+          {
+            id: 'ann-m2-2',
+            lessonId: 'mob-2',
+            courseId: 'course-mobile-app',
+            timestamp: '09:45',
+            seconds: 585,
+            title: 'Serializable Route Parameters',
+            description: 'Never pass complex functions or deep object instances across navigation routes; pass IDs only.',
+            category: 'pro_tip',
+            codeSnippet: `// Good Navigation Route Param Pattern
+navigation.navigate('CourseDetail', { courseId: 'course-mobile-app' });`,
+            codeLanguage: 'typescript',
+            authorName: 'Peeyush Pareek',
+          },
+          {
+            id: 'ann-m2-3',
+            lessonId: 'mob-2',
+            courseId: 'course-mobile-app',
+            timestamp: '19:30',
+            seconds: 1170,
+            title: 'Universal Deep Linking Architecture',
+            description: 'Handle gainstars://app/course/:id and https://gainstars.in/course/:id uniformly on both iOS Universal Links and Android App Links.',
+            category: 'key_takeaway',
+            authorName: 'Peeyush Pareek',
+          },
         ],
       },
     ],
@@ -459,6 +549,47 @@ export default function MobileAppScreen() {
           { id: 'ch-p2', title: 'Variables, Strict Typing & Arrays', timestamp: '06:15', seconds: 375 },
           { id: 'ch-p3', title: 'Form Processing & Sanitization', timestamp: '14:30', seconds: 870 },
           { id: 'ch-p4', title: 'Connecting to Database via PDO', timestamp: '19:45', seconds: 1185 },
+        ],
+        annotations: [
+          {
+            id: 'ann-p1-1',
+            lessonId: 'php-1',
+            courseId: 'course-php-fullstack',
+            timestamp: '01:45',
+            seconds: 105,
+            title: 'PHP 8.x Type System',
+            description: 'Always declare declare(strict_types=1); at the top of PHP files to enforce strict type checking across function arguments.',
+            category: 'pro_tip',
+            codeSnippet: `<?php
+declare(strict_types=1);
+function calculateTotal(float $price, int $quantity): float {
+    return $price * $quantity;
+}`,
+            codeLanguage: 'php',
+            authorName: 'Peeyush Pareek',
+          },
+          {
+            id: 'ann-p1-2',
+            lessonId: 'php-1',
+            courseId: 'course-php-fullstack',
+            timestamp: '15:10',
+            seconds: 910,
+            title: 'Preventing XSS in HTML Output',
+            description: 'Always sanitize user-submitted strings before outputting with htmlspecialchars($str, ENT_QUOTES, "UTF-8").',
+            category: 'concept',
+            authorName: 'Peeyush Pareek',
+          },
+          {
+            id: 'ann-p1-3',
+            lessonId: 'php-1',
+            courseId: 'course-php-fullstack',
+            timestamp: '20:30',
+            seconds: 1230,
+            title: 'PDO Prepared Statements vs MySQLi',
+            description: 'PDO is database-agnostic, supports named parameters, and natively secures queries against SQL injection attacks.',
+            category: 'key_takeaway',
+            authorName: 'Peeyush Pareek',
+          },
         ],
         starterCode: `<?php
 // PHP Object-Oriented Data Access Layer Example
@@ -572,6 +703,43 @@ echo json_encode(['status' => 'success', 'data' => $repo->getAllStudents()], JSO
           { id: 'ch-g3', title: 'Visualizing log graphs & diffs', timestamp: '10:20', seconds: 620 },
           { id: 'ch-g4', title: 'Connecting to GitHub Remote Repository', timestamp: '14:50', seconds: 890 },
         ],
+        annotations: [
+          {
+            id: 'ann-g1-1',
+            lessonId: 'git-1',
+            courseId: 'course-git-github',
+            timestamp: '02:15',
+            seconds: 135,
+            title: 'Git DAG Content Addressable Storage',
+            description: 'Git stores files as SHA-1/SHA-256 hashed blob objects. Commits point to snapshot trees, not delta differences.',
+            category: 'concept',
+            authorName: 'Peeyush Pareek',
+          },
+          {
+            id: 'ann-g1-2',
+            lessonId: 'git-1',
+            courseId: 'course-git-github',
+            timestamp: '05:30',
+            seconds: 330,
+            title: 'Atomic Commits Best Practice',
+            description: 'Each commit should represent a single logical unit of change. Avoid bundling unrelated feature changes into one massive commit.',
+            category: 'pro_tip',
+            codeSnippet: `git add -p  # Interactive patch staging!`,
+            codeLanguage: 'bash',
+            authorName: 'Peeyush Pareek',
+          },
+          {
+            id: 'ann-g1-3',
+            lessonId: 'git-1',
+            courseId: 'course-git-github',
+            timestamp: '15:20',
+            seconds: 920,
+            title: 'SSH vs HTTPS Authentication on GitHub',
+            description: 'SSH key pairs (ed25519) allow passwordless and secure cryptographically signed Git pushes.',
+            category: 'key_takeaway',
+            authorName: 'Peeyush Pareek',
+          },
+        ],
         starterCode: `# Essential Git Workflow Cheat Sheet & Practice Script
 # 1. Initialize repository and check status
 git init
@@ -661,6 +829,48 @@ git log --oneline --graph --all --decorate`,
           { id: 'ch-d2', title: 'Best, Average & Worst Case Scenarios', timestamp: '05:40', seconds: 340 },
           { id: 'ch-d3', title: 'Analyzing Loops & Nested Iterations', timestamp: '12:15', seconds: 735 },
           { id: 'ch-d4', title: 'Space Complexity & Call Stack Frames', timestamp: '19:00', seconds: 1140 },
+        ],
+        annotations: [
+          {
+            id: 'ann-d1-1',
+            lessonId: 'dsa-1',
+            courseId: 'course-dsa-mastery',
+            timestamp: '03:10',
+            seconds: 190,
+            title: 'Big-O Growth Rates Chart',
+            description: 'Order of growth: O(1) < O(log N) < O(N) < O(N log N) < O(N^2) < O(2^N) < O(N!). Strive for logarithmic or linear when N > 10^5.',
+            category: 'concept',
+            authorName: 'Peeyush Pareek',
+          },
+          {
+            id: 'ann-d1-2',
+            lessonId: 'dsa-1',
+            courseId: 'course-dsa-mastery',
+            timestamp: '13:00',
+            seconds: 780,
+            title: 'Common Trap: Nested Loops with Dependent Bounds',
+            description: '1 + 2 + ... + N = N(N+1)/2 = O(N^2). Do not assume single-level execution if the inner loop depends on outer loop index.',
+            category: 'pro_tip',
+            codeSnippet: `// O(N^2) Triangular Loop
+for (let i = 0; i < N; i++) {
+  for (let j = i + 1; j < N; j++) {
+    // operations
+  }
+}`,
+            codeLanguage: 'javascript',
+            authorName: 'Peeyush Pareek',
+          },
+          {
+            id: 'ann-d1-3',
+            lessonId: 'dsa-1',
+            courseId: 'course-dsa-mastery',
+            timestamp: '20:15',
+            seconds: 1215,
+            title: 'Recursive Call Stack Space',
+            description: 'Recursive depth of N frames consumes O(N) auxiliary space on the call stack unless tail-call optimized.',
+            category: 'key_takeaway',
+            authorName: 'Peeyush Pareek',
+          },
         ],
         starterCode: `// DSA Challenge: Two Sum with O(N) Time Complexity
 /**
