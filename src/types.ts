@@ -45,6 +45,7 @@ export interface Lesson {
   youtubeUrl: string;
   tier: CourseTier;
   description: string;
+  thumbnail?: string;
   chapters: VideoChapter[];
   annotations?: VideoAnnotation[];
   starterCode?: string;
@@ -512,5 +513,45 @@ export interface ChatMessage {
     code: string;
   };
   timestamp: string;
+}
+
+export interface GlobalLeaderboardEntry {
+  id: string;
+  rank: number;
+  name: string;
+  avatar: string;
+  country: string;
+  countryFlag: string;
+  tier: CourseTier;
+  totalXP: number;
+  weeklyHighScore: number;
+  quizzesCompleted: number;
+  accuracyRate: number; // e.g. 98.4
+  streakDays: number;
+  topTrack: string;
+  badges: string[];
+  isCurrentUser?: boolean;
+  changeStatus?: 'up' | 'down' | 'same';
+  changePositions?: number;
+}
+
+export type SupportedLanguage = 'javascript' | 'typescript' | 'python' | 'java' | 'c' | 'cpp' | 'php' | 'html';
+
+export interface LanguageVersionOption {
+  id: string;
+  label: string;
+  version: string;
+  compilerEngine: string;
+  defaultCode: string;
+  fileName: string;
+}
+
+export interface CompilerConfig {
+  id: SupportedLanguage;
+  name: string;
+  iconName: string;
+  badgeColor: string;
+  fileExtension: string;
+  versions: LanguageVersionOption[];
 }
 

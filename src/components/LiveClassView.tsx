@@ -338,58 +338,67 @@ export const LiveClassView: React.FC<LiveClassViewProps> = ({
           </div>
 
           {/* Upcoming Live Classes Selector */}
-          <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
-            <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-blue-600" />
-              Gainstars Weekly Live Class Schedule
-            </h3>
+          <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2 font-serif">
+                <Calendar className="w-4 h-4 text-blue-600" />
+                Gainstars Weekly Masterclass Broadcasts
+              </h3>
+              <span className="text-xs text-slate-400 font-medium">{classes.length} Sessions Scheduled</span>
+            </div>
 
-            <div className="space-y-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               {classes.map((c) => (
                 <div
                   key={c.id}
                   onClick={() => setSelectedClassId(c.id)}
-                  className={`p-4 rounded-xl border transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+                  className={`p-3 rounded-2xl border transition-all cursor-pointer flex gap-3 group relative overflow-hidden ${
                     c.id === selectedClassId
-                      ? 'bg-blue-50/70 border-blue-300 ring-1 ring-blue-500/20'
-                      : 'bg-slate-50 border-slate-100 hover:border-slate-200'
+                      ? 'bg-blue-50/80 border-blue-400 ring-2 ring-blue-500/30 shadow-md'
+                      : 'bg-slate-50/70 border-slate-200 hover:border-slate-300 hover:bg-white'
                   }`}
                 >
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2">
-                      {c.status === 'live' ? (
-                        <span className="px-2 py-0.5 rounded bg-red-600 text-white font-bold text-[10px] uppercase animate-pulse">
-                          LIVE NOW
-                        </span>
-                      ) : (
-                        <span className="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-bold text-[10px] uppercase">
-                          UPCOMING
-                        </span>
-                      )}
-                      <span className="text-xs font-bold text-slate-900 line-clamp-1">
-                        {c.title}
+                  {/* Thumbnail */}
+                  <div className="relative w-24 h-16 sm:w-28 sm:h-20 rounded-xl overflow-hidden bg-slate-950 shrink-0 border border-slate-200 shadow-xs">
+                    <img
+                      src={c.thumbnail}
+                      alt={c.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                    
+                    {c.status === 'live' ? (
+                      <span className="absolute top-1 left-1 px-1.5 py-0.2 rounded bg-red-600 text-white font-extrabold text-[8px] uppercase tracking-wider animate-pulse flex items-center gap-0.5 shadow-sm">
+                        <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
+                        LIVE
                       </span>
-                    </div>
-                    <div className="text-[11px] text-slate-500 flex items-center gap-2">
-                      <span>{c.instructorName}</span>
-                      <span>&bull;</span>
-                      <span className="font-medium text-slate-700">{c.startTime}</span>
-                    </div>
+                    ) : (
+                      <span className="absolute top-1 left-1 px-1.5 py-0.2 rounded bg-slate-900/80 text-amber-300 font-bold text-[8px] uppercase border border-amber-500/30">
+                        UPCOMING
+                      </span>
+                    )}
+
+                    <span className="absolute bottom-1 right-1 px-1 py-0.2 rounded bg-black/80 text-white font-mono text-[9px] font-semibold">
+                      {c.durationMinutes}m
+                    </span>
                   </div>
 
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setSelectedClassId(c.id);
-                    }}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors shrink-0 ${
-                      c.id === selectedClassId
-                        ? 'bg-blue-600 text-white'
-                        : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
-                    }`}
-                  >
-                    {c.id === selectedClassId ? 'Active Room' : 'Switch Room'}
-                  </button>
+                  {/* Info */}
+                  <div className="flex-1 min-w-0 flex flex-col justify-between py-0.5">
+                    <div>
+                      <div className="text-[10px] font-bold text-amber-600 uppercase tracking-wider truncate mb-0.5">
+                        {c.category}
+                      </div>
+                      <h4 className="text-xs font-bold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-2 leading-snug">
+                        {c.title}
+                      </h4>
+                    </div>
+
+                    <div className="flex items-center justify-between text-[11px] text-slate-500 pt-1 border-t border-slate-100">
+                      <span className="truncate max-w-[120px]">{c.instructorName}</span>
+                      <span className="font-semibold text-slate-700 font-mono text-[10px]">{c.status === 'live' ? 'Now' : c.startTime.split('(')[0]}</span>
+                    </div>
+                  </div>
                 </div>
               ))}
             </div>

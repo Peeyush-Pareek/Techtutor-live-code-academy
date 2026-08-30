@@ -1049,10 +1049,10 @@ export const CoursePlayerModal: React.FC<CoursePlayerModalProps> = ({
 
               {/* 3. Playlist / Curriculum */}
               {activeTab === 'overview' && (
-                <div className="space-y-2">
+                <div className="space-y-2.5">
                   <div className="flex items-center justify-between text-xs text-slate-400 mb-2">
-                    <span>Course Playlist Lessons:</span>
-                    <span className="font-semibold text-amber-400">
+                    <span className="font-semibold text-slate-300">Course Masterclass Playlist:</span>
+                    <span className="font-semibold text-amber-400 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/20">
                       {completedCount} of {course.lessons.length} finished
                     </span>
                   </div>
@@ -1061,32 +1061,61 @@ export const CoursePlayerModal: React.FC<CoursePlayerModalProps> = ({
                     const isSelected = lesson.id === activeLesson.id;
                     const isUnlocked = canAccessLesson(lesson.tier);
                     const isLessonDone = completedLessonIds.includes(lesson.id);
+                    const lessonThumb =
+                      lesson.thumbnail ||
+                      (lesson.youtubeId
+                        ? `https://img.youtube.com/vi/${lesson.youtubeId}/hqdefault.jpg`
+                        : course.thumbnail);
 
                     return (
                       <button
                         key={lesson.id}
                         onClick={() => onSelectLesson(lesson)}
-                        className={`w-full text-left p-3 rounded-2xl border transition-all flex items-start justify-between gap-3 cursor-pointer ${
+                        className={`w-full text-left p-2.5 sm:p-3 rounded-2xl border transition-all flex items-center justify-between gap-3 cursor-pointer group/item ${
                           isSelected
-                            ? 'bg-amber-500/15 border-amber-500/50 text-white shadow-md'
+                            ? 'bg-amber-500/15 border-amber-500/60 text-white shadow-md ring-1 ring-amber-400/30'
                             : 'bg-slate-800/60 border-slate-700/60 hover:bg-slate-800 text-slate-300'
                         }`}
                       >
-                        <div className="flex items-start gap-2.5">
-                          <span
-                            className={`w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${
-                              isLessonDone
-                                ? 'bg-emerald-600 text-white'
-                                : isSelected
-                                ? 'bg-amber-500 text-slate-950'
-                                : 'bg-slate-700 text-slate-300'
-                            }`}
-                          >
-                            {isLessonDone ? '✓' : idx + 1}
-                          </span>
-                          <div>
-                            <h4 className="text-xs font-bold leading-snug">{lesson.title}</h4>
-                            <span className="text-[11px] text-slate-400 flex items-center gap-1 mt-1 font-mono">
+                        <div className="flex items-center gap-3 min-w-0 flex-1">
+                          {/* Mini Thumbnail */}
+                          <div className="relative w-16 h-10 sm:w-20 sm:h-12 rounded-xl overflow-hidden bg-slate-950 shrink-0 border border-slate-700 group-hover/item:border-amber-400/50 transition-colors">
+                            <img
+                              src={lessonThumb}
+                              alt={lesson.title}
+                              className="w-full h-full object-cover"
+                            />
+                            <div className="absolute inset-0 bg-black/30 group-hover/item:bg-black/10 transition-colors flex items-center justify-center">
+                              {isSelected ? (
+                                <span className="w-5 h-5 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center font-bold text-[10px]">
+                                  ▶
+                                </span>
+                              ) : (
+                                <Play className="w-3.5 h-3.5 text-white/80 fill-current opacity-70 group-hover/item:opacity-100" />
+                              )}
+                            </div>
+                            {isLessonDone && (
+                              <div className="absolute top-1 right-1 bg-emerald-500 rounded-full p-0.5">
+                                <Check className="w-2.5 h-2.5 text-white stroke-[3]" />
+                              </div>
+                            )}
+                          </div>
+
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-1.5 mb-0.5">
+                              <span className="text-[10px] font-bold text-amber-400/90 font-mono">
+                                #{idx + 1}
+                              </span>
+                              {lesson.tier && lesson.tier !== 'free' && (
+                                <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                                  {lesson.tier}
+                                </span>
+                              )}
+                            </div>
+                            <h4 className="text-xs font-bold leading-snug truncate group-hover/item:text-amber-300 transition-colors">
+                              {lesson.title}
+                            </h4>
+                            <span className="text-[11px] text-slate-400 flex items-center gap-1 mt-0.5 font-mono">
                               <Clock className="w-3 h-3 text-slate-500" />
                               {lesson.duration}
                             </span>
@@ -1094,10 +1123,13 @@ export const CoursePlayerModal: React.FC<CoursePlayerModalProps> = ({
                         </div>
 
                         {!isUnlocked ? (
-                          <Lock className="w-4 h-4 text-amber-400 shrink-0 mt-1" />
+                          <div className="flex items-center gap-1 bg-slate-900/90 border border-amber-500/30 text-amber-300 px-2 py-0.5 rounded-lg text-[10px] font-bold shrink-0">
+                            <Lock className="w-3 h-3" />
+                            <span>LOCKED</span>
+                          </div>
                         ) : (
                           isSelected && (
-                            <span className="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-bold text-[10px] shrink-0 uppercase">
+                            <span className="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-bold text-[10px] shrink-0 uppercase tracking-wide">
                               Playing
                             </span>
                           )

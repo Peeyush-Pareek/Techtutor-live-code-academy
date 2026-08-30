@@ -79,13 +79,13 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header className="sticky top-0 z-40 bg-white border-b border-slate-200 shrink-0 transition-colors shadow-xs">
       {/* Top Banner Notice */}
-      <div className="w-full bg-slate-900 text-white px-4 py-1.5 text-xs flex items-center justify-between">
+      <div className="w-full bg-slate-950 text-white px-4 py-1.5 text-xs flex items-center justify-between border-b border-slate-800">
         <div className="flex items-center gap-2 mx-auto sm:mx-0">
           <span className="bg-blue-600 text-white font-bold px-2 py-0.5 rounded text-[10px] uppercase tracking-wider flex items-center gap-1">
             <Star className="w-3 h-3 text-amber-400 fill-current" />
             GAINSTARS ACADEMY
           </span>
-          <span className="text-slate-200 text-[11px] sm:text-xs">
+          <span className="text-slate-300 text-[11px] sm:text-xs">
             Live Stream Masterclasses &bull; Interactive Q&A Discussions &bull; Verified Certificates &bull; <a href="https://gainstars.in" target="_blank" rel="noreferrer" className="text-amber-400 hover:underline font-semibold">gainstars.in</a>
           </span>
         </div>
@@ -95,55 +95,47 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               id="nav-top-mobile-app-btn"
               onClick={onOpenMobileAppModal}
-              className="flex items-center gap-1 text-blue-300 hover:text-white font-bold transition-colors cursor-pointer bg-blue-500/20 px-2 py-0.5 rounded border border-blue-500/30"
+              className="flex items-center gap-1 text-slate-300 hover:text-white transition-colors cursor-pointer font-medium"
             >
               <Smartphone className="w-3 h-3 text-amber-400" />
-              <span>📱 Download App</span>
+              <span>Mobile App</span>
             </button>
           )}
           {onOpenDigitalPresence && (
             <button
               onClick={onOpenDigitalPresence}
-              className="flex items-center gap-1 text-cyan-300 hover:text-white font-semibold transition-colors cursor-pointer bg-cyan-500/10 px-2 py-0.5 rounded border border-cyan-500/30"
+              className="flex items-center gap-1 text-slate-300 hover:text-white transition-colors cursor-pointer font-medium"
             >
-              <Globe className="w-3 h-3 text-cyan-400" />
-              <span>🌐 Digital Presence & Embed</span>
+              <Globe className="w-3 h-3 text-blue-400" />
+              <span>Digital Presence & Embed</span>
             </button>
           )}
           {onOpenAICourseAdvisor && (
             <button
               id="nav-top-ai-advisor-btn"
               onClick={onOpenAICourseAdvisor}
-              className="flex items-center gap-1 text-amber-300 hover:text-white font-semibold transition-colors cursor-pointer bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/30"
+              className="flex items-center gap-1 text-amber-300 hover:text-white font-medium transition-colors cursor-pointer"
             >
               <Sparkles className="w-3 h-3 text-amber-400" />
               <span>VidyaMarg AI (विद्यामार्ग)</span>
             </button>
           )}
-          {onOpenExportPublish && (
-            <button
-              onClick={onOpenExportPublish}
-              className="flex items-center gap-1.5 text-emerald-300 hover:text-white font-bold transition-colors cursor-pointer bg-emerald-500/20 px-2 py-0.5 rounded border border-emerald-500/30"
-            >
-              <span>🚀 Export App</span>
-            </button>
-          )}
           {onOpenAuthModal && (
             <button
               onClick={onOpenAuthModal}
-              className="flex items-center gap-1 text-amber-300 hover:text-white font-semibold transition-colors cursor-pointer"
+              className="flex items-center gap-1 text-slate-300 hover:text-white font-medium transition-colors cursor-pointer"
             >
-              <UserPlus className="w-3.5 h-3.5" />
-              Student Registration
+              <UserPlus className="w-3.5 h-3.5 text-slate-400" />
+              <span>Student Registration</span>
             </button>
           )}
           <span className="text-slate-700">|</span>
           <button
             onClick={onOpenPricing}
-            className="flex items-center gap-1 text-blue-300 hover:text-white font-semibold transition-colors cursor-pointer"
+            className="flex items-center gap-1 text-amber-400 hover:text-amber-300 font-semibold transition-colors cursor-pointer"
           >
             <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-            Membership Plans
+            <span>Membership Plans</span>
           </button>
         </div>
       </div>
@@ -183,6 +175,23 @@ export const Navbar: React.FC<NavbarProps> = ({
                   }`}
                 >
                   Courses & Video
+                </button>
+
+                {/* Mobile App & Simulator Dedicated Tab */}
+                <button
+                  id="nav-mobile-simulator-tab-btn"
+                  onClick={() => setActiveTab('mobile-simulator')}
+                  className={`text-xs xl:text-sm px-2.5 xl:px-3 py-1.5 rounded-lg transition-all cursor-pointer font-bold flex items-center gap-1.5 ${
+                    activeTab === 'mobile-simulator'
+                      ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/25 ring-1 ring-blue-400'
+                      : 'text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200/80 shadow-2xs'
+                  }`}
+                >
+                  <Smartphone className="w-3.5 h-3.5" />
+                  <span>Mobile App Lab</span>
+                  <span className="text-[9px] uppercase px-1.5 py-0.2 rounded-full bg-amber-400 text-slate-950 font-black">
+                    Live
+                  </span>
                 </button>
 
                 {onOpenAICourseAdvisor && (
@@ -383,11 +392,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 id="nav-mobile-app-btn"
                 onClick={onOpenMobileAppModal}
-                className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-blue-300 hover:text-white text-xs font-bold shadow-xs transition-colors cursor-pointer border border-slate-700"
+                className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold shadow-2xs transition-colors cursor-pointer border border-slate-200"
                 title="Get Gainstars Mobile App (Android APK / iOS / PWA)"
               >
-                <Smartphone className="w-3.5 h-3.5 text-amber-400" />
-                <span>📱 App</span>
+                <Smartphone className="w-3.5 h-3.5 text-blue-600" />
+                <span>Mobile App</span>
               </button>
             )}
 
@@ -398,17 +407,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                 {currentUser?.starPoints || 2450} XP
               </span>
             </div>
-
-            {/* Export & Publish Quick Button */}
-            {onOpenExportPublish && (
-              <button
-                onClick={onOpenExportPublish}
-                className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-bold shadow-xs transition-colors cursor-pointer border border-slate-700"
-                title="Export & Publish Application"
-              >
-                <span>🚀 Export</span>
-              </button>
-            )}
 
             {/* AI Assistant Quick Pill */}
             <button
@@ -470,6 +468,15 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }`}
               >
                 Courses
+              </button>
+              <button
+                onClick={() => setActiveTab('mobile-simulator')}
+                className={`text-xs px-3 py-1.5 rounded-lg whitespace-nowrap font-semibold flex items-center gap-1 ${
+                  activeTab === 'mobile-simulator' ? 'bg-blue-600 text-white shadow-xs' : 'text-blue-700 bg-blue-50'
+                }`}
+              >
+                <Smartphone className="w-3.5 h-3.5" />
+                <span>Mobile Lab</span>
               </button>
               <button
                 onClick={() => setActiveTab('live-class')}

@@ -44,13 +44,13 @@ export const TutorBookingView: React.FC<TutorBookingViewProps> = ({
   const [selectedTutor, setSelectedTutor] = useState<TutorProfile | null>(null);
   const [selectedDate, setSelectedDate] = useState<string>('2026-08-26');
   const [selectedTimeSlot, setSelectedTimeSlot] = useState<string>('04:00 PM - 05:00 PM');
-  const [sessionTopic, setSessionTopic] = useState<string>('Debugging React 19 State Flow & Architecture Review');
+  const [sessionTopic, setSessionTopic] = useState<string>('Mobile App Architecture & PHP Backend API Review');
   const [sessionNotes, setSessionNotes] = useState<string>('');
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSkill, setSelectedSkill] = useState<string>('All');
 
-  const skillsList = ['All', 'React 19', 'Python', 'Mobile App Dev', 'PHP & Laravel', 'Algorithms', 'Cloud', 'System Design'];
+  const skillsList = ['All', 'Mobile App Dev', 'PHP & Laravel', 'Git & GitHub', 'Data Structures & Algorithms', 'System Design'];
 
   // Only display tutors that are approved by admin
   const approvedTutors = MOCK_TUTORS.filter((t) => t.approvalStatus === 'approved');

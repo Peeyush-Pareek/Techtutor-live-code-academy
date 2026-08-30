@@ -638,34 +638,6 @@ apiRouter.post('/ai/course-advisor', (req: Request, res: Response) => {
         techStack: ['TypeScript', 'C++', 'Graph Algorithms', 'D3.js / WebGL'],
         description: 'Interactive execution visualizer stepping through Dijkstra, A*, and DP state matrices in real time.',
       };
-    } else if (careerGoal === 'ai_python') {
-      topCourseId = 'course-python-ai';
-      sanskritName = 'कृत्रिम बुद्धिमत्ता (Kritrima Buddhimatta - AI Engineering)';
-      sanskritMotto = 'प्रज्ञा प्रतिष्ठा लोकानाम्';
-      sanskritMeaning = 'Wisdom and intelligence are the true foundation of the world.';
-      fitReason = 'Master modern Python syntax, PyTorch neural networks, and Gemini AI agentic workflows from ground zero.';
-      prerequisites = ['Basic mathematical logic and programming fundamentals'];
-      keyOutcomes = [
-        'Build and fine-tune machine learning models with PyTorch & Scikit-Learn',
-        'Integrate Google Gemini API with multimodal vision, tool calling, and streaming',
-        'Deploy intelligent agents and RAG pipelines for production systems',
-      ];
-      semesterMilestones = [
-        { week: 'Weeks 1-3', milestone: 'Pythonic Mastery & Scientific Computing', deliverable: 'NumPy, Pandas, vectorized matrix operations' },
-        { week: 'Weeks 4-6', milestone: 'Neural Networks & Deep Learning', deliverable: 'PyTorch classification and computer vision models' },
-        { week: 'Weeks 7-9', milestone: 'Generative AI & LLM Engineering', deliverable: 'Gemini 2.5 Flash agents, structured outputs & RAG vector search' },
-        { week: 'Weeks 10-12', milestone: 'Production AI Deployment & Capstone', deliverable: 'Cloud Run deployed multi-agent AI system' },
-      ];
-      careerTrajectory = {
-        role: 'AI / Machine Learning Engineer & LLM Solutions Architect',
-        salaryBand: '$115,000 - $175,000 / ₹16 - ₹38 LPA',
-        industryDemand: 'Exponential Growth (AI agents, automation, enterprise intelligence)',
-      };
-      capstoneProject = {
-        title: 'Astra AI Autonomous Code Tutor & Live Debugger',
-        techStack: ['Python 3.12', 'Gemini API', 'FastAPI', 'Vector Embeddings', 'React 19'],
-        description: 'Intelligent multi-agent assistant that analyzes student code errors and generates custom study cheat-sheets.',
-      };
     } else {
       topCourseId = 'course-git-github';
       sanskritName = 'प्रसंस्करण संकलन (Prasanskarana Sankalana - DevOps)';

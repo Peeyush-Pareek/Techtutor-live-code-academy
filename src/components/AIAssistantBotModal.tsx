@@ -37,18 +37,17 @@ export const AIAssistantBotModal: React.FC<AIAssistantBotModalProps> = ({
       id: 'msg-1',
       sender: 'bot',
       senderName: 'VidyaMarg AI Mentor (विद्यामार्ग)',
-      text: `👋 **नमस्ते! Welcome to VidyaMarg AI Mentor (विद्यामार्ग आचार्य).**
+      text: `👋 **Welcome to Gainstars AI Mentor.**
 
-I am your omniscient academic, technical, and general-knowledge AI mentor at **Gainstars Academy**, grounded in modern science, computer science curriculum by **Peeyush Pareek**, and timeless Sanskrit learning philosophies.
+I am your academic and technical mentor at **Gainstars Academy**, assisting you with questions across our masterclasses taught by **Peeyush Pareek**:
 
-### 🌟 How can I guide you today?
-• 🌌 **General Knowledge & Science**: Physics, Quantum Mechanics, Mathematics, Space, Logic, Biology, and World Facts.
-• 🧠 **Study Techniques & High Focus**: Active Recall, Spaced Repetition, Feynman Technique, and Pomodoro deep-work sprints.
-• 📱 **Mobile & Full-Stack Engineering**: React 19, TypeScript, Android/iOS, PHP 8 MySQL PDO, and System Design.
-• 🎯 **Placement & Career Roadmaps**: 12-week semester tracks, resume optimization, and DSA interview strategies.
-• 🌿 **DevOps & Practical Coding**: Git merge conflicts, Docker containers, and live code sandbox execution.
+• 📱 **Mobile Application Development**: Cross-platform architecture, responsive UI patterns, and state handling.
+• 🐘 **PHP Full-Stack & Web Architecture**: PHP 8.x, MySQL PDO, REST APIs, and database design.
+• 🐙 **Git & GitHub Version Control**: Branching workflows, pull requests, and resolving merge conflicts.
+• ⚡ **Data Structures & Algorithms**: Algorithmic problem solving, Big-O complexity, trees, graphs, and dynamic programming.
+• 🧠 **Study Methods**: Structured learning trajectories and technical interview preparation.
 
-*Feel free to ask ANY question below or click one of the quick topics!*`,
+*Ask any technical question or select a topic below to begin.*`,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     },
   ]);
@@ -70,13 +69,11 @@ I am your omniscient academic, technical, and general-knowledge AI mentor at **G
   if (!isOpen) return null;
 
   const quickPrompts = [
-    { label: '🌌 Explain Quantum Computing', text: 'Explain Quantum Computing, qubits, and superposition in simple terms with a real-world analogy.' },
-    { label: '🧠 Best Study & Focus Methods', text: 'What are the top scientifically-proven study and memory techniques (Active Recall, Spaced Repetition, Feynman Method) for rapid mastery?' },
-    { label: '🎯 12-Week Full-Stack Roadmap', text: 'Create a comprehensive 12-week roadmap for me to master Full-Stack and Mobile development from scratch.' },
+    { label: '📱 Mobile App State & Offline Cache', text: 'How do I structure responsive navigation and offline data caching in cross-platform mobile apps?' },
     { label: '🐘 Secure PHP PDO Connection', text: 'Show me how to connect to MySQL with PHP PDO prepared statements securely to prevent SQL injection.' },
-    { label: '📱 Mobile Cross-Platform UI', text: 'How do I structure responsive navigation and offline data caching in cross-platform mobile apps?' },
-    { label: '🌿 Git Merge Conflicts Fix', text: 'How do I resolve a complex Git merge conflict step-by-step without losing changes?' },
-    { label: '📐 DSA Two Sum O(N)', text: 'Explain the Two Sum problem solution with O(N) Hash Map in TypeScript with code.' },
+    { label: '🐙 Git Merge Conflict Resolution', text: 'How do I resolve a complex Git merge conflict step-by-step without losing changes?' },
+    { label: '⚡ DSA Two Sum Hash Map O(N)', text: 'Explain the Two Sum problem solution with O(N) Hash Map in TypeScript with code.' },
+    { label: '🎯 12-Week Engineering Trajectory', text: 'Create a structured 12-week roadmap for me to master Mobile App and Backend development from scratch.' },
   ];
 
   const copyToClipboard = (text: string, id: string) => {

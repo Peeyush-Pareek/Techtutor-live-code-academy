@@ -27,12 +27,14 @@ interface MobileAppModalProps {
   isOpen: boolean;
   onClose: () => void;
   isAdmin?: boolean;
+  onOpenSimulator?: () => void;
 }
 
 export const MobileAppModal: React.FC<MobileAppModalProps> = ({
   isOpen,
   onClose,
   isAdmin = false,
+  onOpenSimulator,
 }) => {
   const [activeTab, setActiveTab] = useState<'download' | 'pwa' | 'preview' | 'admin_publish'>('download');
   const [copiedLink, setCopiedLink] = useState(false);
@@ -369,6 +371,33 @@ export const MobileAppModal: React.FC<MobileAppModalProps> = ({
                 exit={{ opacity: 0, y: -10 }}
                 className="flex flex-col items-center justify-center space-y-4"
               >
+                {/* Full Simulator CTA */}
+                {onOpenSimulator && (
+                  <div className="w-full p-4 rounded-2xl bg-gradient-to-r from-blue-900/60 via-indigo-900/60 to-purple-900/60 border border-blue-400/40 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-lg">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-blue-400">
+                        <Smartphone className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <h4 className="text-xs font-bold text-white">Full Mobile App Simulator &amp; Testing Lab</h4>
+                        <p className="text-[11px] text-slate-300">
+                          Test iPhone 15 Pro, Galaxy S24, push notifications, offline caching &amp; mobile code studio.
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      onClick={() => {
+                        onClose();
+                        onOpenSimulator();
+                      }}
+                      className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-xl shadow-lg flex items-center gap-1.5 shrink-0 transition-all cursor-pointer"
+                    >
+                      <Rocket className="w-4 h-4" />
+                      <span>Launch Simulator Lab</span>
+                    </button>
+                  </div>
+                )}
+
                 {/* Simulated Phone Shell */}
                 <div className="w-72 h-[480px] bg-slate-950 rounded-[40px] border-4 border-slate-700 shadow-2xl overflow-hidden flex flex-col relative">
                   {/* Phone Notch */}
@@ -403,7 +432,15 @@ export const MobileAppModal: React.FC<MobileAppModalProps> = ({
                           <div className="text-[10px] font-semibold text-white truncate">Mobile App Development</div>
                           <div className="text-[9px] text-slate-400">84 Days Remaining</div>
                         </div>
-                        <button className="px-2 py-0.5 bg-blue-600 text-[10px] text-white rounded font-medium">
+                        <button
+                          onClick={() => {
+                            if (onOpenSimulator) {
+                              onClose();
+                              onOpenSimulator();
+                            }
+                          }}
+                          className="px-2 py-0.5 bg-blue-600 text-[10px] text-white rounded font-medium cursor-pointer"
+                        >
                           Play
                         </button>
                       </div>
@@ -416,7 +453,15 @@ export const MobileAppModal: React.FC<MobileAppModalProps> = ({
                           <div className="text-[10px] font-semibold text-white truncate">PHP & MySQL Backend</div>
                           <div className="text-[9px] text-slate-400">90 Days Remaining</div>
                         </div>
-                        <button className="px-2 py-0.5 bg-blue-600 text-[10px] text-white rounded font-medium">
+                        <button
+                          onClick={() => {
+                            if (onOpenSimulator) {
+                              onClose();
+                              onOpenSimulator();
+                            }
+                          }}
+                          className="px-2 py-0.5 bg-blue-600 text-[10px] text-white rounded font-medium cursor-pointer"
+                        >
                           Play
                         </button>
                       </div>

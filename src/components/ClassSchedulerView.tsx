@@ -79,8 +79,8 @@ export const ClassSchedulerView: React.FC<ClassSchedulerViewProps> = ({
   const [selectedTutor, setSelectedTutor] = useState<TutorProfile | null>(MOCK_TUTORS[0] || null);
   const [selectedDate, setSelectedDate] = useState<string>('2026-08-22');
   const [selectedTimeSlot, setSelectedTimeSlot] = useState<string>('04:00 PM - 05:00 PM');
-  const [sessionTopic, setSessionTopic] = useState<string>('Full-Stack React & AI Agent Integration');
-  const [sessionGoal, setSessionGoal] = useState<string>('Review state management, server actions, and fix edge-case bugs.');
+  const [sessionTopic, setSessionTopic] = useState<string>('Mobile App Architecture & PHP Backend API Integration');
+  const [sessionGoal, setSessionGoal] = useState<string>('Review app navigation, state architecture, and secure PHP database queries.');
   const [githubUrl, setGithubUrl] = useState<string>('https://github.com/gainstars-student/my-project');
   const [bookingConfirmedModal, setBookingConfirmedModal] = useState<BookingSession | null>(null);
 

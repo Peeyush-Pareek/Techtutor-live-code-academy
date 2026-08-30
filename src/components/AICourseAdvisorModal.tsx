@@ -58,7 +58,7 @@ export const AICourseAdvisorModal: React.FC<AICourseAdvisorModalProps> = ({
   const [chatMessages, setChatMessages] = useState<Array<{ sender: 'ai' | 'user'; text: string; time: string }>>([
     {
       sender: 'ai',
-      text: "🙏 **नमस्ते (Namaste)! I am VidyaMarg AI (विद्यामार्ग)** — your Sanskrit-inspired Academic & Career Guide for Gainstars TechStudio, created under the pedagogical mentorship of Lead Instructor **Peeyush Pareek**.\n\nTell me your background, career aspirations, or specific queries regarding our curriculum (Mobile App Development, PHP Full-Stack, Git/DevOps, DSA Mastery, React 19, or Python AI), and I will chart your optimal learning pathway!",
+      text: "🙏 **नमस्ते (Namaste)! I am VidyaMarg AI (विद्यामार्ग)** — your Academic & Career Guide for Gainstars TechStudio, created under the pedagogical mentorship of Lead Instructor **Peeyush Pareek**.\n\nTell me your background, career aspirations, or specific queries regarding our curriculum (Mobile App Development, PHP Full-Stack Architecture, Git & GitHub DevOps, or DSA Mastery), and I will chart your optimal learning pathway!",
       time: 'Just now',
     },
   ]);
@@ -309,43 +309,29 @@ export const AICourseAdvisorModal: React.FC<AICourseAdvisorModalProps> = ({
                         id: 'mobile_apps',
                         sanskrit: 'चलदूरवाणी शिल्प',
                         title: 'Mobile App Engineer',
-                        desc: 'Cross-platform Android & iOS masterclass',
+                        desc: 'Cross-platform Android & iOS Masterclass with Peeyush Pareek',
                         icon: '📱',
                       },
                       {
                         id: 'backend_cloud',
                         sanskrit: 'पृष्ठभाग वास्तुविद्या',
-                        title: 'PHP & Backend Architect',
-                        desc: 'APIs, MySQL PDO, scalable databases',
+                        title: 'PHP Full-Stack & Web Architect',
+                        desc: 'PHP 8.x, MySQL PDO, Secure APIs & MVC Architecture',
                         icon: '🐘',
                       },
                       {
                         id: 'dsa_interview',
                         sanskrit: 'तर्कशास्त्र व कलनविधि',
-                        title: 'DSA & FAANG Problem Solving',
-                        desc: 'Big-O, Trees, Graphs, DP, Interview prep',
+                        title: 'DSA & Algorithmic Problem Solving',
+                        desc: 'Big-O, Trees, Graphs, DP & Technical Interview prep',
                         icon: '⚡',
-                      },
-                      {
-                        id: 'web_fullstack',
-                        sanskrit: 'दृश्यपटल रचना',
-                        title: 'React 19 & Next.js Full Stack',
-                        desc: 'Modern web UI + Server Actions + Tailwind',
-                        icon: '🌐',
                       },
                       {
                         id: 'cybersecurity',
                         sanskrit: 'प्रसंस्करण संकलन',
-                        title: 'Git, DevOps & CI/CD Pipelines',
-                        desc: 'Branching strategies, PRs, merge conflicts',
+                        title: 'Git, GitHub & DevOps Engineering',
+                        desc: 'Branching strategies, PR reviews & CI/CD Pipelines',
                         icon: '🐙',
-                      },
-                      {
-                        id: 'ai_python',
-                        sanskrit: 'कृत्रिम बुद्धिमत्ता',
-                        title: 'Python & AI Foundations',
-                        desc: 'PyTorch, Gemini API agents, ML workflows',
-                        icon: '🤖',
                       },
                     ].map((goal) => (
                       <button

@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { Course, CourseTier, TechCategory, Lesson } from '../types';
 import { MOCK_COURSES, PEEYUSH_AVATAR_URL, PEEYUSH_YOUTUBE_CHANNEL } from '../data/mockData';
+import { VideoThumbnailBadge } from './VideoThumbnailBadge';
 
 interface CourseCatalogViewProps {
   userTier: CourseTier;
@@ -56,8 +57,6 @@ export const CourseCatalogView: React.FC<CourseCatalogViewProps> = ({
     'PHP & Web',
     'Git & DevOps',
     'Data Structures & Algorithms',
-    'Full Stack Web',
-    'Python & AI',
   ];
   const tierFilters = ['All', 'Free', 'Premium', 'Gold', 'VIP'];
 
@@ -218,7 +217,7 @@ export const CourseCatalogView: React.FC<CourseCatalogViewProps> = ({
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
-              placeholder="Search Mobile App, PHP, Git, DSA, React, or instructor..."
+              placeholder="Search Mobile App, PHP, Git, DSA, or lessons..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full bg-slate-50 border border-slate-200 pl-10 pr-4 py-2.5 rounded-xl text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:outline-none transition-all"

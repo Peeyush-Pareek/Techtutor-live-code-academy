@@ -49,11 +49,11 @@ export const StudentAnalyticsDashboard: React.FC<StudentAnalyticsDashboardProps>
   const [selectedBadge, setSelectedBadge] = useState<CourseCompletionBadge | null>(null);
 
   const skillsBreakdown = [
-    { skill: 'React 19 & Full Stack Architecture', mastery: 98, level: 'Master' },
-    { skill: 'Python & Generative AI Pipelines', mastery: 96, level: 'Master' },
+    { skill: 'Mobile Application Architecture', mastery: 98, level: 'Master' },
+    { skill: 'PHP 8.x & MySQL PDO Security', mastery: 96, level: 'Master' },
     { skill: 'Data Structures & Algorithms', mastery: 94, level: 'Advanced' },
-    { skill: 'Docker & Cloud Micro-VMs', mastery: 78, level: 'Intermediate' },
-    { skill: 'SQL & Database Indexing', mastery: 92, level: 'Master' },
+    { skill: 'Git & GitHub Collaboration Workflows', mastery: 99, level: 'Master' },
+    { skill: 'REST API & System Design', mastery: 92, level: 'Master' },
   ];
 
   return (

@@ -1,0 +1,1249 @@
+{
+  "version": "2.5.0",
+  "lastUpdated": "2026-08-29T17:06:11.886Z",
+  "users": [
+    {
+      "id": "user-admin-1",
+      "studentId": "GS-ADM-001",
+      "name": "Academy Administrator",
+      "email": "admin@gainstars.in",
+      "passwordHash": "admin123",
+      "role": "admin",
+      "tier": "vip",
+      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
+      "targetTrack": "Platform Management",
+      "starPoints": 5000,
+      "joinedDate": "2026-01-01",
+      "lastLoginAt": "2026-08-29T17:06:11.886Z",
+      "isRegistered": true,
+      "bookmarkedCourseIds": [
+        "course-mobile-app",
+        "course-php-backend"
+      ],
+      "completedLessonIds": [
+        "m1",
+        "m2",
+        "p1"
+      ],
+      "completedCourseIds": [],
+      "earnedBadges": []
+    },
+    {
+      "id": "user-stu-1",
+      "studentId": "GS-STU-88219",
+      "name": "Alex Rivera",
+      "email": "alex.rivera@gainstars.in",
+      "passwordHash": "student123",
+      "role": "student",
+      "tier": "premium",
+      "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80",
+      "targetTrack": "Full Stack Web & AI",
+      "starPoints": 1250,
+      "joinedDate": "2026-01-15",
+      "lastLoginAt": "2026-08-29T17:06:11.886Z",
+      "isRegistered": true,
+      "bookmarkedCourseIds": [
+        "course-mobile-app",
+        "course-dsa-mastery"
+      ],
+      "completedLessonIds": [
+        "m1",
+        "m2",
+        "g1"
+      ],
+      "completedCourseIds": [],
+      "earnedBadges": []
+    },
+    {
+      "id": "user-tutor-peeyush",
+      "studentId": "GS-TUT-101",
+      "name": "Peeyush Pareek",
+      "email": "pareek.peeyush@gainstars.in",
+      "passwordHash": "tutor123",
+      "role": "tutor",
+      "tier": "vip",
+      "avatar": "https://media.licdn.com/dms/image/v2/D5603AQEMn9oOlXio3g/profile-displayphoto-crop_800_800/B56Z1UeHcoHcAI-/0/1775238678419?e=1788998400&v=beta&t=UMc5QFQxNVoS5dQQThwF93w8DLGusbEowHTfoNKh8mI",
+      "targetTrack": "Masterclass Instructor & Architect",
+      "starPoints": 9900,
+      "joinedDate": "2025-10-01",
+      "lastLoginAt": "2026-08-29T17:06:11.886Z",
+      "isRegistered": true,
+      "bookmarkedCourseIds": [],
+      "completedLessonIds": [],
+      "completedCourseIds": [],
+      "earnedBadges": []
+    }
+  ],
+  "courses": [
+    {
+      "id": "course-mobile-app",
+      "title": "Mobile Application Development Masterclass",
+      "subtitle": "Build native & cross-platform Android & iOS applications from scratch with live architecture.",
+      "description": "Master complete mobile application engineering with Peeyush Pareek. Covers mobile UI layout, state management, native device APIs, responsive touchscreen design, lifecycle handling, local storage, and publishing to Google Play Store and Apple App Store.",
+      "category": "Mobile App Dev",
+      "tier": "free",
+      "price": 0,
+      "rating": 4.98,
+      "reviewCount": 480,
+      "studentsEnrolled": 6240,
+      "thumbnail": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&auto=format&fit=crop&q=80",
+      "playlistUrl": "https://www.youtube.com/watch?v=_i08IOzNOek&list=PLb3Y42_SJDw7MSGhlkE2Xtc52jZSfUkzP",
+      "playlistId": "PLb3Y42_SJDw7MSGhlkE2Xtc52jZSfUkzP",
+      "youtubeChannelUrl": "https://www.youtube.com/@peeyushpareek6351",
+      "instructor": {
+        "id": "tutor-1",
+        "name": "Peeyush Pareek",
+        "avatar": "https://media.licdn.com/dms/image/v2/D5603AQEMn9oOlXio3g/profile-displayphoto-crop_800_800/B56Z1UeHcoHcAI-/0/1775238678419?e=1788998400&v=beta&t=UMc5QFQxNVoS5dQQThwF93w8DLGusbEowHTfoNKh8mI",
+        "title": "Lead Instructor | Gainstars.in",
+        "rating": 4.99,
+        "hourlyRate": 65
+      },
+      "totalHours": "22.0 Hours",
+      "lessonsCount": 16,
+      "level": "All Levels",
+      "tags": [
+        "Mobile Development",
+        "Android",
+        "iOS",
+        "Cross-Platform",
+        "Mobile UI/UX",
+        "Native APIs"
+      ],
+      "certificateAvailable": true,
+      "skillsGained": [
+        "Mobile App Architecture & Design Systems",
+        "Touch Gesture & Navigation Management",
+        "Async Networking & REST API Integration on Mobile",
+        "Device Permissions, Camera, Geolocation & Notifications",
+        "Performance Optimization & App Store Packaging"
+      ],
+      "lessons": [
+        {
+          "id": "mob-1",
+          "title": "Mobile App Fundamentals & Cross-Platform Architecture",
+          "duration": "22:15",
+          "youtubeId": "_i08IOzNOek",
+          "youtubeUrl": "https://www.youtube.com/watch?v=_i08IOzNOek&list=PLb3Y42_SJDw7MSGhlkE2Xtc52jZSfUkzP",
+          "tier": "free",
+          "description": "Comprehensive introduction to mobile app architecture, comparing hybrid vs cross-platform vs native runtimes and setting up the development workspace.",
+          "chapters": [
+            {
+              "id": "ch-m1",
+              "title": "Course Roadmap & Mobile Landscape",
+              "timestamp": "00:00",
+              "seconds": 0
+            },
+            {
+              "id": "ch-m2",
+              "title": "Understanding Mobile Lifecycles",
+              "timestamp": "04:30",
+              "seconds": 270
+            },
+            {
+              "id": "ch-m3",
+              "title": "Responsive Viewports & Density Pixels",
+              "timestamp": "10:15",
+              "seconds": 615
+            },
+            {
+              "id": "ch-m4",
+              "title": "Running Your First Mobile Component",
+              "timestamp": "16:40",
+              "seconds": 1000
+            }
+          ],
+          "annotations": [
+            {
+              "id": "ann-m1-1",
+              "lessonId": "mob-1",
+              "courseId": "course-mobile-app",
+              "timestamp": "01:20",
+              "seconds": 80,
+              "title": "Mobile Architecture Core Principle",
+              "description": "UI on mobile is always a pure function of state: UI = f(State). Never manipulate native view trees directly.",
+              "category": "concept",
+              "authorName": "Peeyush Pareek"
+            },
+            {
+              "id": "ann-m1-2",
+              "lessonId": "mob-1",
+              "courseId": "course-mobile-app",
+              "timestamp": "05:15",
+              "seconds": 315,
+              "title": "Safe Area Insets & Notch Handling",
+              "description": "Always use SafeAreaView or EdgeInsets to guard against status bars, dynamic islands, and home indicator gestures.",
+              "category": "pro_tip",
+              "codeSnippet": "// Safe Area Inset Layout Pattern\n<SafeAreaView className=\"flex-1 bg-slate-900 pt-safe pb-safe\">\n  <StatusBar barStyle=\"light-content\" />\n  {children}\n</SafeAreaView>",
+              "codeLanguage": "tsx",
+              "authorName": "Peeyush Pareek"
+            },
+            {
+              "id": "ann-m1-3",
+              "lessonId": "mob-1",
+              "courseId": "course-mobile-app",
+              "timestamp": "11:40",
+              "seconds": 700,
+              "title": "Density Pixels (dp) vs Physical Pixels",
+              "description": "Mobile screens vary from 1.5x to 4x pixel density. 1dp = 1px on a 160dpi screen (mdpi baseline).",
+              "category": "key_takeaway",
+              "authorName": "Peeyush Pareek"
+            },
+            {
+              "id": "ann-m1-4",
+              "lessonId": "mob-1",
+              "courseId": "course-mobile-app",
+              "timestamp": "17:25",
+              "seconds": 1045,
+              "title": "Quiz Checkpoint: State Reactivity",
+              "description": "Why do we avoid long-running blocking operations on the mobile UI thread (Main Thread)?",
+              "category": "quiz_checkpoint",
+              "authorName": "Gainstars Academic Team"
+            }
+          ],
+          "starterCode": "// Mobile App Component Starter (Cross-Platform View)\nimport React, { useState } from 'react';\n\nexport default function MobileAppScreen() {\n  const [activeTab, setActiveTab] = useState('home');\n  const [deviceInfo, setDeviceInfo] = useState({ os: 'Android / iOS', battery: '92%' });\n\n  return (\n    <div className=\"max-w-xs mx-auto bg-slate-900 text-white rounded-3xl p-4 shadow-2xl border-4 border-slate-700\">\n      {/* Mobile Status Bar */}\n      <div className=\"flex justify-between items-center text-[10px] text-slate-400 mb-3 px-1\">\n        <span>09:41 AM</span>\n        <span className=\"font-semibold\">⚡ {deviceInfo.battery}</span>\n      </div>\n\n      <h2 className=\"text-lg font-bold text-blue-400 mb-1\">Gainstars Mobile</h2>\n      <p className=\"text-xs text-slate-300 mb-4\">Instructor: Peeyush Pareek</p>\n\n      <div className=\"bg-slate-800 p-3 rounded-xl mb-3 border border-slate-700\">\n        <div className=\"text-xs text-slate-400\">Current Viewport</div>\n        <div className=\"text-sm font-bold text-emerald-400\">Touch Responsive Layout</div>\n      </div>\n\n      <button \n        onClick={() => alert('Mobile Action Triggered!')}\n        className=\"w-full py-2.5 bg-blue-600 hover:bg-blue-500 rounded-xl font-bold text-xs transition-colors\"\n      >\n        Simulate Native Tap\n      </button>\n    </div>\n  );\n}",
+          "language": "javascript",
+          "notes": "Mobile applications require adaptive styling using flexbox and safe area padding for modern bezel-less screens."
+        },
+        {
+          "id": "mob-2",
+          "title": "Mobile Navigation Stacks, Tab Controllers & Screen Transitions",
+          "duration": "26:40",
+          "youtubeId": "_i08IOzNOek",
+          "youtubeUrl": "https://www.youtube.com/watch?v=_i08IOzNOek&list=PLb3Y42_SJDw7MSGhlkE2Xtc52jZSfUkzP",
+          "tier": "free",
+          "description": "Implement stack navigators, bottom tab bars, modal drawer sheets, and gesture-driven transition animations.",
+          "chapters": [
+            {
+              "id": "ch-m5",
+              "title": "Navigation Stack Concepts",
+              "timestamp": "00:00",
+              "seconds": 0
+            },
+            {
+              "id": "ch-m6",
+              "title": "Passing Route Parameters & State",
+              "timestamp": "08:20",
+              "seconds": 500
+            },
+            {
+              "id": "ch-m7",
+              "title": "Deep Linking & Notification Handlers",
+              "timestamp": "18:10",
+              "seconds": 1090
+            }
+          ],
+          "annotations": [
+            {
+              "id": "ann-m2-1",
+              "lessonId": "mob-2",
+              "courseId": "course-mobile-app",
+              "timestamp": "02:30",
+              "seconds": 150,
+              "title": "Stack vs Tab Navigation Pattern",
+              "description": "Use Tabs for primary top-level app views and Stacks for hierarchical drill-down detail flows.",
+              "category": "concept",
+              "authorName": "Peeyush Pareek"
+            },
+            {
+              "id": "ann-m2-2",
+              "lessonId": "mob-2",
+              "courseId": "course-mobile-app",
+              "timestamp": "09:45",
+              "seconds": 585,
+              "title": "Serializable Route Parameters",
+              "description": "Never pass complex functions or deep object instances across navigation routes; pass IDs only.",
+              "category": "pro_tip",
+              "codeSnippet": "// Good Navigation Route Param Pattern\nnavigation.navigate('CourseDetail', { courseId: 'course-mobile-app' });",
+              "codeLanguage": "typescript",
+              "authorName": "Peeyush Pareek"
+            },
+            {
+              "id": "ann-m2-3",
+              "lessonId": "mob-2",
+              "courseId": "course-mobile-app",
+              "timestamp": "19:30",
+              "seconds": 1170,
+              "title": "Universal Deep Linking Architecture",
+              "description": "Handle gainstars://app/course/:id and https://gainstars.in/course/:id uniformly on both iOS Universal Links and Android App Links.",
+              "category": "key_takeaway",
+              "authorName": "Peeyush Pareek"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "course-php-fullstack",
+      "title": "PHP Full-Stack & Web Architecture Masterclass",
+      "subtitle": "From core PHP to object-oriented programming, MySQL PDO, secure APIs, and MVC frameworks.",
+      "description": "Learn robust server-side web engineering in PHP with Peeyush Pareek. Master modern PHP 8 syntax, Object-Oriented Architecture (OOP), secure MySQL database communication via PDO, CSRF/XSS protection, session authorization, and RESTful web services.",
+      "category": "PHP & Web",
+      "tier": "free",
+      "price": 0,
+      "rating": 4.96,
+      "reviewCount": 395,
+      "studentsEnrolled": 5120,
+      "thumbnail": "https://images.unsplash.com/photo-1599507593499-a3f7f7d9a2cc?w=600&auto=format&fit=crop&q=80",
+      "playlistUrl": "https://www.youtube.com/watch?v=Mr-e7RpjCio&list=PLb3Y42_SJDw4TbWkh4TVIxn0wpCcdSabI",
+      "playlistId": "PLb3Y42_SJDw4TbWkh4TVIxn0wpCcdSabI",
+      "youtubeChannelUrl": "https://www.youtube.com/@peeyushpareek6351",
+      "instructor": {
+        "id": "tutor-1",
+        "name": "Peeyush Pareek",
+        "avatar": "https://media.licdn.com/dms/image/v2/D5603AQEMn9oOlXio3g/profile-displayphoto-crop_800_800/B56Z1UeHcoHcAI-/0/1775238678419?e=1788998400&v=beta&t=UMc5QFQxNVoS5dQQThwF93w8DLGusbEowHTfoNKh8mI",
+        "title": "Lead Instructor | Gainstars.in",
+        "rating": 4.99,
+        "hourlyRate": 65
+      },
+      "totalHours": "19.5 Hours",
+      "lessonsCount": 15,
+      "level": "All Levels",
+      "tags": [
+        "PHP 8",
+        "MySQL",
+        "PDO",
+        "OOP",
+        "MVC Architecture",
+        "REST API",
+        "Backend"
+      ],
+      "certificateAvailable": true,
+      "skillsGained": [
+        "PHP 8.x Object-Oriented Programming (Classes, Interfaces, Traits)",
+        "Secure MySQL Database Queries with Prepared Statements & PDO",
+        "User Authentication, Password Hashing & JWT/Session Security",
+        "Building Custom MVC Frameworks and Router Engines",
+        "Creating RESTful APIs for Mobile and Frontend Web Apps"
+      ],
+      "lessons": [
+        {
+          "id": "php-1",
+          "title": "Modern PHP Fundamentals, Data Types & Server Flow",
+          "duration": "24:18",
+          "youtubeId": "Mr-e7RpjCio",
+          "youtubeUrl": "https://www.youtube.com/watch?v=Mr-e7RpjCio&list=PLb3Y42_SJDw4TbWkh4TVIxn0wpCcdSabI",
+          "tier": "free",
+          "description": "Understand how PHP executes on web servers, superglobals ($_POST, $_GET, $_SESSION), type declarations, and request lifecycle.",
+          "chapters": [
+            {
+              "id": "ch-p1",
+              "title": "Introduction to Modern PHP",
+              "timestamp": "00:00",
+              "seconds": 0
+            },
+            {
+              "id": "ch-p2",
+              "title": "Variables, Strict Typing & Arrays",
+              "timestamp": "06:15",
+              "seconds": 375
+            },
+            {
+              "id": "ch-p3",
+              "title": "Form Processing & Sanitization",
+              "timestamp": "14:30",
+              "seconds": 870
+            },
+            {
+              "id": "ch-p4",
+              "title": "Connecting to Database via PDO",
+              "timestamp": "19:45",
+              "seconds": 1185
+            }
+          ],
+          "annotations": [
+            {
+              "id": "ann-p1-1",
+              "lessonId": "php-1",
+              "courseId": "course-php-fullstack",
+              "timestamp": "01:45",
+              "seconds": 105,
+              "title": "PHP 8.x Type System",
+              "description": "Always declare declare(strict_types=1); at the top of PHP files to enforce strict type checking across function arguments.",
+              "category": "pro_tip",
+              "codeSnippet": "<?php\ndeclare(strict_types=1);\nfunction calculateTotal(float $price, int $quantity): float {\n    return $price * $quantity;\n}",
+              "codeLanguage": "php",
+              "authorName": "Peeyush Pareek"
+            },
+            {
+              "id": "ann-p1-2",
+              "lessonId": "php-1",
+              "courseId": "course-php-fullstack",
+              "timestamp": "15:10",
+              "seconds": 910,
+              "title": "Preventing XSS in HTML Output",
+              "description": "Always sanitize user-submitted strings before outputting with htmlspecialchars($str, ENT_QUOTES, \"UTF-8\").",
+              "category": "concept",
+              "authorName": "Peeyush Pareek"
+            },
+            {
+              "id": "ann-p1-3",
+              "lessonId": "php-1",
+              "courseId": "course-php-fullstack",
+              "timestamp": "20:30",
+              "seconds": 1230,
+              "title": "PDO Prepared Statements vs MySQLi",
+              "description": "PDO is database-agnostic, supports named parameters, and natively secures queries against SQL injection attacks.",
+              "category": "key_takeaway",
+              "authorName": "Peeyush Pareek"
+            }
+          ],
+          "starterCode": "<?php\n// PHP Object-Oriented Data Access Layer Example\nclass StudentRepository {\n    private ?PDO $pdo = null;\n\n    public function __construct(string $dsn = 'sqlite::memory:') {\n        $this->pdo = new PDO($dsn, null, null, [\n            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,\n            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC\n        ]);\n        $this->initializeSchema();\n    }\n\n    private function initializeSchema(): void {\n        $this->pdo->exec(\"CREATE TABLE IF NOT EXISTS students (\n            id INTEGER PRIMARY KEY AUTOINCREMENT,\n            name TEXT NOT NULL,\n            track TEXT NOT NULL,\n            star_points INTEGER DEFAULT 0\n        )\");\n    }\n\n    public function addStudent(string $name, string $track, int $points): int {\n        $stmt = $this->pdo->prepare(\"INSERT INTO students (name, track, star_points) VALUES (:name, :track, :points)\");\n        $stmt->execute(['name' => $name, 'track' => $track, 'points' => $points]);\n        return (int)$this->pdo->lastInsertId();\n    }\n\n    public function getAllStudents(): array {\n        return $this->pdo->query(\"SELECT * FROM students ORDER BY star_points DESC\")->fetchAll();\n    }\n}\n\n// Instantiate and test\n$repo = new StudentRepository();\n$repo->addStudent('Alex Rivera', 'Full Stack & Mobile Dev', 250);\n$repo->addStudent('Priya Sharma', 'PHP & Cloud Architecture', 380);\n\nheader('Content-Type: application/json');\necho json_encode(['status' => 'success', 'data' => $repo->getAllStudents()], JSON_PRETTY_PRINT);\n?>",
+          "language": "php",
+          "notes": "Always use PDO prepared statements with parameterized inputs to eliminate SQL Injection vulnerabilities."
+        },
+        {
+          "id": "php-2",
+          "title": "Building a Secure RESTful API with JSON Responses & Authentication",
+          "duration": "28:50",
+          "youtubeId": "Mr-e7RpjCio",
+          "youtubeUrl": "https://www.youtube.com/watch?v=Mr-e7RpjCio&list=PLb3Y42_SJDw4TbWkh4TVIxn0wpCcdSabI",
+          "tier": "free",
+          "description": "Design RESTful API endpoints in PHP, handle HTTP verb routing (GET, POST, PUT, DELETE), header tokens, and JSON payloads.",
+          "chapters": [
+            {
+              "id": "ch-p5",
+              "title": "HTTP Headers & REST Standards",
+              "timestamp": "00:00",
+              "seconds": 0
+            },
+            {
+              "id": "ch-p6",
+              "title": "Token-Based Auth Middleware",
+              "timestamp": "09:40",
+              "seconds": 580
+            },
+            {
+              "id": "ch-p7",
+              "title": "Error Codes & JSON Responses",
+              "timestamp": "20:15",
+              "seconds": 1215
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "course-git-github",
+      "title": "Git and GitHub: Complete Version Control & Collaboration Masterclass",
+      "subtitle": "From core Git commands to complex branching, merge conflict resolution, pull requests, and CI/CD pipelines.",
+      "description": "Master essential version control workflows used by top engineering teams worldwide with Peeyush Pareek. Learn Git internals, local staging vs commit mechanics, branch strategies (GitFlow, Trunk-based), interactive rebasing, resolving tricky merge conflicts, GitHub Pull Request reviews, and automating workflows with GitHub Actions.",
+      "category": "Git & DevOps",
+      "tier": "free",
+      "price": 0,
+      "rating": 4.99,
+      "reviewCount": 620,
+      "studentsEnrolled": 8940,
+      "thumbnail": "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?w=600&auto=format&fit=crop&q=80",
+      "playlistUrl": "https://www.youtube.com/watch?v=DsZnxZR_WMI&list=PLb3Y42_SJDw5OjbnEv3-uDcWDcVzW80it",
+      "playlistId": "PLb3Y42_SJDw5OjbnEv3-uDcWDcVzW80it",
+      "youtubeChannelUrl": "https://www.youtube.com/@peeyushpareek6351",
+      "instructor": {
+        "id": "tutor-1",
+        "name": "Peeyush Pareek",
+        "avatar": "https://media.licdn.com/dms/image/v2/D5603AQEMn9oOlXio3g/profile-displayphoto-crop_800_800/B56Z1UeHcoHcAI-/0/1775238678419?e=1788998400&v=beta&t=UMc5QFQxNVoS5dQQThwF93w8DLGusbEowHTfoNKh8mI",
+        "title": "Lead Instructor | Gainstars.in",
+        "rating": 4.99,
+        "hourlyRate": 65
+      },
+      "totalHours": "14.5 Hours",
+      "lessonsCount": 12,
+      "level": "All Levels",
+      "tags": [
+        "Git",
+        "GitHub",
+        "Version Control",
+        "Merge Conflicts",
+        "Pull Requests",
+        "CI/CD",
+        "DevOps"
+      ],
+      "certificateAvailable": true,
+      "skillsGained": [
+        "Git DAG Internals (Blobs, Trees, Commits, Tags)",
+        "Branching Strategies & Production-Ready GitFlow",
+        "Resolving Merge Conflicts Confidently without Data Loss",
+        "Interactive Rebasing, Squashing & Cherry-Picking Commits",
+        "GitHub Actions Automation & Automated Testing on PRs"
+      ],
+      "lessons": [
+        {
+          "id": "git-1",
+          "title": "Git Foundations: Init, Staging Area, Commits & History Inspection",
+          "duration": "18:45",
+          "youtubeId": "DsZnxZR_WMI",
+          "youtubeUrl": "https://www.youtube.com/watch?v=DsZnxZR_WMI&list=PLb3Y42_SJDw5OjbnEv3-uDcWDcVzW80it",
+          "tier": "free",
+          "description": "Understand the three stages of Git (Working Directory, Staging Area, Commit History) and essential daily command mastery.",
+          "chapters": [
+            {
+              "id": "ch-g1",
+              "title": "Why Version Control Matters",
+              "timestamp": "00:00",
+              "seconds": 0
+            },
+            {
+              "id": "ch-g2",
+              "title": "git init, add, and atomic commits",
+              "timestamp": "04:10",
+              "seconds": 250
+            },
+            {
+              "id": "ch-g3",
+              "title": "Visualizing log graphs & diffs",
+              "timestamp": "10:20",
+              "seconds": 620
+            },
+            {
+              "id": "ch-g4",
+              "title": "Connecting to GitHub Remote Repository",
+              "timestamp": "14:50",
+              "seconds": 890
+            }
+          ],
+          "annotations": [
+            {
+              "id": "ann-g1-1",
+              "lessonId": "git-1",
+              "courseId": "course-git-github",
+              "timestamp": "02:15",
+              "seconds": 135,
+              "title": "Git DAG Content Addressable Storage",
+              "description": "Git stores files as SHA-1/SHA-256 hashed blob objects. Commits point to snapshot trees, not delta differences.",
+              "category": "concept",
+              "authorName": "Peeyush Pareek"
+            },
+            {
+              "id": "ann-g1-2",
+              "lessonId": "git-1",
+              "courseId": "course-git-github",
+              "timestamp": "05:30",
+              "seconds": 330,
+              "title": "Atomic Commits Best Practice",
+              "description": "Each commit should represent a single logical unit of change. Avoid bundling unrelated feature changes into one massive commit.",
+              "category": "pro_tip",
+              "codeSnippet": "git add -p  # Interactive patch staging!",
+              "codeLanguage": "bash",
+              "authorName": "Peeyush Pareek"
+            },
+            {
+              "id": "ann-g1-3",
+              "lessonId": "git-1",
+              "courseId": "course-git-github",
+              "timestamp": "15:20",
+              "seconds": 920,
+              "title": "SSH vs HTTPS Authentication on GitHub",
+              "description": "SSH key pairs (ed25519) allow passwordless and secure cryptographically signed Git pushes.",
+              "category": "key_takeaway",
+              "authorName": "Peeyush Pareek"
+            }
+          ],
+          "starterCode": "# Essential Git Workflow Cheat Sheet & Practice Script\n# 1. Initialize repository and check status\ngit init\ngit status\n\n# 2. Stage changes selectively\ngit add src/App.tsx src/components/GainstarsLogo.tsx\n\n# 3. Create a conventional commit\ngit commit -m \"feat(branding): add Gainstars vector logo and responsive dock\"\n\n# 4. Create and switch to a feature branch\ngit checkout -b feature/class-scheduler\n\n# 5. Push to GitHub with upstream tracking\ngit push -u origin feature/class-scheduler\n\n# 6. View clean formatted graph\ngit log --oneline --graph --all --decorate",
+          "language": "bash",
+          "notes": "Keep commits atomic and write clear conventional commit messages (feat, fix, docs, refactor, test)."
+        },
+        {
+          "id": "git-2",
+          "title": "Advanced Branching, Merge Conflict Resolution & GitHub Pull Requests",
+          "duration": "27:30",
+          "youtubeId": "DsZnxZR_WMI",
+          "youtubeUrl": "https://www.youtube.com/watch?v=DsZnxZR_WMI&list=PLb3Y42_SJDw5OjbnEv3-uDcWDcVzW80it",
+          "tier": "free",
+          "description": "Step-by-step masterclass on handling branch divergences, resolving merge conflicts, and conducting professional code reviews.",
+          "chapters": [
+            {
+              "id": "ch-g5",
+              "title": "Branching Models Explained",
+              "timestamp": "00:00",
+              "seconds": 0
+            },
+            {
+              "id": "ch-g6",
+              "title": "Simulating and Resolving Merge Conflicts",
+              "timestamp": "08:45",
+              "seconds": 525
+            },
+            {
+              "id": "ch-g7",
+              "title": "Pull Request Reviews & Branch Protection Rules",
+              "timestamp": "18:30",
+              "seconds": 1110
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "course-dsa-mastery",
+      "title": "Programming & Data Structures (DSA Mastery)",
+      "subtitle": "From Big-O complexity to Arrays, Linked Lists, Stacks, Queues, Trees, Graphs, and DP.",
+      "description": "Master core computer science algorithms and problem solving with Peeyush Pareek. Step-by-step mathematical and visual breakdowns of Time & Space Complexity (Big-O), memory models, Linear Data Structures, Binary Search Trees, Heap Priority Queues, Graph Traversals (BFS/DFS), Dynamic Programming, and technical interview patterns.",
+      "category": "Data Structures & Algorithms",
+      "tier": "free",
+      "price": 0,
+      "rating": 4.99,
+      "reviewCount": 840,
+      "studentsEnrolled": 11500,
+      "thumbnail": "https://images.unsplash.com/photo-1516116211227-bbc13c49e29a?w=600&auto=format&fit=crop&q=80",
+      "playlistUrl": "https://www.youtube.com/watch?v=m68d4sWPa7k&list=PLb3Y42_SJDw69FuwrsZ1yNXH38UN7VAoN",
+      "playlistId": "PLb3Y42_SJDw69FuwrsZ1yNXH38UN7VAoN",
+      "youtubeChannelUrl": "https://www.youtube.com/@peeyushpareek6351",
+      "instructor": {
+        "id": "tutor-1",
+        "name": "Peeyush Pareek",
+        "avatar": "https://media.licdn.com/dms/image/v2/D5603AQEMn9oOlXio3g/profile-displayphoto-crop_800_800/B56Z1UeHcoHcAI-/0/1775238678419?e=1788998400&v=beta&t=UMc5QFQxNVoS5dQQThwF93w8DLGusbEowHTfoNKh8mI",
+        "title": "Lead Instructor | Gainstars.in",
+        "rating": 4.99,
+        "hourlyRate": 65
+      },
+      "totalHours": "28.0 Hours",
+      "lessonsCount": 20,
+      "level": "All Levels",
+      "tags": [
+        "Data Structures",
+        "Algorithms",
+        "DSA",
+        "Big-O",
+        "LeetCode",
+        "Interview Prep",
+        "Problem Solving"
+      ],
+      "certificateAvailable": true,
+      "skillsGained": [
+        "Asymptotic Time & Space Complexity Analysis (Big-O)",
+        "Linear Data Structures (Dynamic Arrays, Singly/Doubly Linked Lists, Stacks, Queues)",
+        "Non-Linear Structures (Binary Trees, BST, Heaps, Trie, Graphs)",
+        "Sorting & Searching Algorithms (Binary Search, MergeSort, QuickSort)",
+        "Dynamic Programming, Memoization & Tabulation Patterns"
+      ],
+      "lessons": [
+        {
+          "id": "dsa-1",
+          "title": "Asymptotic Analysis & Big-O Time/Space Complexity Deep-Dive",
+          "duration": "25:30",
+          "youtubeId": "m68d4sWPa7k",
+          "youtubeUrl": "https://www.youtube.com/watch?v=m68d4sWPa7k&list=PLb3Y42_SJDw69FuwrsZ1yNXH38UN7VAoN",
+          "tier": "free",
+          "description": "Understand how algorithmic efficiency scales with input size N: O(1), O(log N), O(N), O(N log N), O(N^2), and how to optimize bottlenecks.",
+          "chapters": [
+            {
+              "id": "ch-d1",
+              "title": "Why Complexity Analysis Matters",
+              "timestamp": "00:00",
+              "seconds": 0
+            },
+            {
+              "id": "ch-d2",
+              "title": "Best, Average & Worst Case Scenarios",
+              "timestamp": "05:40",
+              "seconds": 340
+            },
+            {
+              "id": "ch-d3",
+              "title": "Analyzing Loops & Nested Iterations",
+              "timestamp": "12:15",
+              "seconds": 735
+            },
+            {
+              "id": "ch-d4",
+              "title": "Space Complexity & Call Stack Frames",
+              "timestamp": "19:00",
+              "seconds": 1140
+            }
+          ],
+          "annotations": [
+            {
+              "id": "ann-d1-1",
+              "lessonId": "dsa-1",
+              "courseId": "course-dsa-mastery",
+              "timestamp": "03:10",
+              "seconds": 190,
+              "title": "Big-O Growth Rates Chart",
+              "description": "Order of growth: O(1) < O(log N) < O(N) < O(N log N) < O(N^2) < O(2^N) < O(N!). Strive for logarithmic or linear when N > 10^5.",
+              "category": "concept",
+              "authorName": "Peeyush Pareek"
+            },
+            {
+              "id": "ann-d1-2",
+              "lessonId": "dsa-1",
+              "courseId": "course-dsa-mastery",
+              "timestamp": "13:00",
+              "seconds": 780,
+              "title": "Common Trap: Nested Loops with Dependent Bounds",
+              "description": "1 + 2 + ... + N = N(N+1)/2 = O(N^2). Do not assume single-level execution if the inner loop depends on outer loop index.",
+              "category": "pro_tip",
+              "codeSnippet": "// O(N^2) Triangular Loop\nfor (let i = 0; i < N; i++) {\n  for (let j = i + 1; j < N; j++) {\n    // operations\n  }\n}",
+              "codeLanguage": "javascript",
+              "authorName": "Peeyush Pareek"
+            },
+            {
+              "id": "ann-d1-3",
+              "lessonId": "dsa-1",
+              "courseId": "course-dsa-mastery",
+              "timestamp": "20:15",
+              "seconds": 1215,
+              "title": "Recursive Call Stack Space",
+              "description": "Recursive depth of N frames consumes O(N) auxiliary space on the call stack unless tail-call optimized.",
+              "category": "key_takeaway",
+              "authorName": "Peeyush Pareek"
+            }
+          ],
+          "starterCode": "// DSA Challenge: Two Sum with O(N) Time Complexity\n/**\n * @param {number[]} nums\n * @param {number} target\n * @return {number[]}\n */\nfunction twoSum(nums, target) {\n  const seenMap = new Map(); // Store value -> index\n\n  for (let i = 0; i < nums.length; i++) {\n    const complement = target - nums[i];\n    if (seenMap.has(complement)) {\n      return [seenMap.get(complement), i];\n    }\n    seenMap.set(nums[i], i);\n  }\n\n  return [];\n}\n\n// Test Runner\nconsole.log(\"Two Sum result:\", twoSum([2, 7, 11, 15], 9)); // Expected: [0, 1]\nconsole.log(\"Two Sum result:\", twoSum([3, 2, 4], 6));       // Expected: [1, 2]\n",
+          "language": "javascript",
+          "notes": "Using a Hash Map achieves O(N) linear time and O(N) space, avoiding the brute-force O(N^2) double loop."
+        },
+        {
+          "id": "dsa-2",
+          "title": "Linked Lists, Stacks, Queues & Monotonic Stack Patterns",
+          "duration": "31:20",
+          "youtubeId": "m68d4sWPa7k",
+          "youtubeUrl": "https://www.youtube.com/watch?v=m68d4sWPa7k&list=PLb3Y42_SJDw69FuwrsZ1yNXH38UN7VAoN",
+          "tier": "free",
+          "description": "Master pointer manipulation, reversing linked lists, stack evaluations, and sliding window queue patterns.",
+          "chapters": [
+            {
+              "id": "ch-d5",
+              "title": "Linked List Node Pointers",
+              "timestamp": "00:00",
+              "seconds": 0
+            },
+            {
+              "id": "ch-d6",
+              "title": "Fast & Slow Pointer Cycle Detection",
+              "timestamp": "09:20",
+              "seconds": 560
+            },
+            {
+              "id": "ch-d7",
+              "title": "Stack Valid Parentheses Pattern",
+              "timestamp": "20:10",
+              "seconds": 1210
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tutors": [
+    {
+      "id": "tutor-1",
+      "name": "Peeyush Pareek",
+      "avatar": "https://media.licdn.com/dms/image/v2/D5603AQEMn9oOlXio3g/profile-displayphoto-crop_800_800/B56Z1UeHcoHcAI-/0/1775238678419?e=1788998400&v=beta&t=UMc5QFQxNVoS5dQQThwF93w8DLGusbEowHTfoNKh8mI",
+      "email": "pareek.peeyush@gainstars.in",
+      "title": "Lead Instructor, Full-Stack & Systems Architect | Founder Gainstars.in",
+      "bio": "12+ years of professional engineering experience mentoring 100,000+ developers globally. Creator of comprehensive masterclasses on Mobile App Development, PHP Backend, Git & GitHub, Data Structures & Algorithms, and Cloud Systems.",
+      "rating": 4.99,
+      "reviewsCount": 540,
+      "hourlyRate": 65,
+      "tier": "gold",
+      "skills": [
+        "Mobile App Dev",
+        "PHP & Laravel",
+        "Git & GitHub",
+        "Data Structures & Algorithms",
+        "System Architecture",
+        "MySQL PDO"
+      ],
+      "languages": [
+        "English",
+        "Hindi"
+      ],
+      "experienceYears": 12,
+      "totalSessions": 1850,
+      "youtubeChannelUrl": "https://www.youtube.com/@peeyushpareek6351",
+      "demoVideoUrl": "https://www.youtube.com/watch?v=_i08IOzNOek",
+      "githubUrl": "https://github.com",
+      "linkedinUrl": "https://linkedin.com/in/peeyushpareek",
+      "availability": {
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "timeSlots": [
+          "09:00 AM",
+          "11:00 AM",
+          "02:00 PM",
+          "04:00 PM",
+          "07:00 PM",
+          "09:00 PM"
+        ]
+      },
+      "badges": [
+        "Lead Instructor",
+        "Gainstars Founder",
+        "Top Rated Mentor 2026",
+        "Masterclass Author"
+      ],
+      "approvalStatus": "approved",
+      "appliedAt": "2026-01-10T10:00:00Z",
+      "reviewedAt": "2026-01-10T11:00:00Z",
+      "reviewedBy": "SuperAdmin"
+    },
+    {
+      "id": "tutor-2",
+      "name": "Dr. Elena Rostova",
+      "avatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80",
+      "email": "elena.rostova@gainstars.in",
+      "title": "Ex-Google ML Engineer & CS PhD",
+      "bio": "Passionate educator breaking down complex Machine Learning, Data Structures, and PyTorch concepts into intuitive step-by-step lessons.",
+      "rating": 4.95,
+      "reviewsCount": 218,
+      "hourlyRate": 80,
+      "tier": "vip",
+      "skills": [
+        "Python",
+        "PyTorch",
+        "Algorithms",
+        "Deep Learning",
+        "C++"
+      ],
+      "languages": [
+        "English",
+        "German"
+      ],
+      "experienceYears": 8,
+      "totalSessions": 890,
+      "availability": {
+        "days": [
+          "Tuesday",
+          "Wednesday",
+          "Friday",
+          "Sunday"
+        ],
+        "timeSlots": [
+          "10:00 AM",
+          "01:00 PM",
+          "03:00 PM",
+          "06:00 PM"
+        ]
+      },
+      "badges": [
+        "Algorithms Master",
+        "PhD Instructor"
+      ],
+      "approvalStatus": "approved",
+      "appliedAt": "2026-02-01T08:30:00Z",
+      "reviewedAt": "2026-02-02T14:15:00Z",
+      "reviewedBy": "SuperAdmin"
+    },
+    {
+      "id": "tutor-3",
+      "name": "Marcus Vance",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+      "email": "marcus.vance@gainstars.in",
+      "title": "Cloud DevOps Specialist & Kubernetes Certified",
+      "bio": "AWS Hero and Cloud Architect. Helps engineers master Docker, Kubernetes, CI/CD pipelines, and microservices.",
+      "rating": 4.91,
+      "reviewsCount": 175,
+      "hourlyRate": 55,
+      "tier": "premium",
+      "skills": [
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "Terraform",
+        "Golang"
+      ],
+      "languages": [
+        "English",
+        "Spanish"
+      ],
+      "experienceYears": 6,
+      "totalSessions": 610,
+      "availability": {
+        "days": [
+          "Monday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "timeSlots": [
+          "08:00 AM",
+          "12:00 PM",
+          "05:00 PM"
+        ]
+      },
+      "badges": [
+        "Cloud Guru",
+        "Certified Architect"
+      ],
+      "approvalStatus": "approved",
+      "appliedAt": "2026-03-12T16:00:00Z",
+      "reviewedAt": "2026-03-13T09:45:00Z",
+      "reviewedBy": "SuperAdmin"
+    },
+    {
+      "id": "tutor-4",
+      "name": "Aria Chen",
+      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
+      "email": "aria.chen.dev@gmail.com",
+      "title": "Senior Frontend Architect & UI/UX Design System Lead",
+      "bio": "Former Meta Senior Frontend Engineer specializing in Next.js 15, React 19 concurrent features, Tailwind CSS, and Web Animation performance.",
+      "rating": 4.88,
+      "reviewsCount": 0,
+      "hourlyRate": 60,
+      "tier": "premium",
+      "skills": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Figma to Code",
+        "Web Performance"
+      ],
+      "languages": [
+        "English",
+        "Mandarin"
+      ],
+      "experienceYears": 7,
+      "totalSessions": 0,
+      "youtubeChannelUrl": "https://youtube.com",
+      "demoVideoUrl": "https://www.youtube.com/watch?v=k8xVqg8_c1E",
+      "githubUrl": "https://github.com/ariachen-code",
+      "linkedinUrl": "https://linkedin.com/in/ariachen-dev",
+      "portfolioUrl": "https://ariachen.dev",
+      "availability": {
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Thursday",
+          "Saturday"
+        ],
+        "timeSlots": [
+          "05:00 PM",
+          "07:00 PM",
+          "09:00 PM"
+        ]
+      },
+      "badges": [
+        "Frontend Specialist",
+        "Applicant"
+      ],
+      "approvalStatus": "pending_approval",
+      "appliedAt": "2026-08-22T14:30:00Z",
+      "adminNotes": "Submitted demo video on React 19 transitions. Impressive portfolio and high-caliber frontend background."
+    },
+    {
+      "id": "tutor-5",
+      "name": "Devin K. Patel",
+      "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+      "email": "devin.patel.cs@outlook.com",
+      "title": "Competitive Programmer & ICPC Regional Finalist",
+      "bio": "Specialist in Dynamic Programming, Graph Algorithms, Binary Lifting, and LeetCode contest strategies with 2200+ rating on Codeforces.",
+      "rating": 4.92,
+      "reviewsCount": 0,
+      "hourlyRate": 50,
+      "tier": "premium",
+      "skills": [
+        "Data Structures & Algorithms",
+        "C++",
+        "Python",
+        "Competitive Programming",
+        "Graph Theory"
+      ],
+      "languages": [
+        "English",
+        "Hindi",
+        "Gujarati"
+      ],
+      "experienceYears": 4,
+      "totalSessions": 0,
+      "demoVideoUrl": "https://www.youtube.com/watch?v=F0fMhN9K9g8",
+      "githubUrl": "https://github.com/devinpatel-algo",
+      "linkedinUrl": "https://linkedin.com/in/devinkpatel",
+      "availability": {
+        "days": [
+          "Saturday",
+          "Sunday",
+          "Wednesday"
+        ],
+        "timeSlots": [
+          "02:00 PM",
+          "04:00 PM",
+          "06:00 PM",
+          "08:00 PM"
+        ]
+      },
+      "badges": [
+        "ICPC Finalist",
+        "Applicant"
+      ],
+      "approvalStatus": "pending_approval",
+      "appliedAt": "2026-08-23T09:15:00Z",
+      "adminNotes": "Applied to teach weekend algorithmic problem-solving batches."
+    }
+  ],
+  "transactions": [
+    {
+      "id": "tx-1001",
+      "orderId": "ORD-GS-89421",
+      "userId": "stud-1",
+      "userEmail": "alex.rivera@gainstars.in",
+      "userName": "Alex Rivera",
+      "amount": 79,
+      "currency": "USD",
+      "itemType": "subscription",
+      "itemId": "tier-gold",
+      "itemTitle": "Gold Star Mentorship (Monthly)",
+      "paymentMethod": "card",
+      "gateway": "stripe",
+      "status": "completed",
+      "createdAt": "2026-08-20T14:22:00Z",
+      "invoiceNumber": "INV-2026-0089",
+      "cardLast4": "4242",
+      "cardBrand": "Visa",
+      "taxAmount": 12.05,
+      "discountAmount": 0,
+      "tutorPayoutAmount": 0,
+      "platformFee": 79
+    },
+    {
+      "id": "tx-1002",
+      "orderId": "ORD-GS-89422",
+      "userId": "stud-1",
+      "userEmail": "alex.rivera@gainstars.in",
+      "userName": "Alex Rivera",
+      "amount": 65,
+      "currency": "USD",
+      "itemType": "tutoring_session",
+      "itemId": "tutor-1",
+      "itemTitle": "1-on-1 Mentorship with Peeyush Pareek",
+      "paymentMethod": "upi",
+      "gateway": "razorpay",
+      "status": "completed",
+      "createdAt": "2026-08-21T09:15:00Z",
+      "invoiceNumber": "INV-2026-0090",
+      "upiId": "alex.rivera@okhdfcbank",
+      "taxAmount": 9.91,
+      "discountAmount": 0,
+      "tutorPayoutAmount": 55.25,
+      "platformFee": 9.75
+    },
+    {
+      "id": "tx-1003",
+      "orderId": "ORD-GS-89423",
+      "userId": "stud-2",
+      "userEmail": "priya.sharma@gmail.com",
+      "userName": "Priya Sharma",
+      "amount": 55,
+      "currency": "USD",
+      "itemType": "tutoring_session",
+      "itemId": "tutor-3",
+      "itemTitle": "1-on-1 Mentorship with Marcus Vance",
+      "paymentMethod": "card",
+      "gateway": "stripe",
+      "status": "completed",
+      "createdAt": "2026-08-23T11:40:00Z",
+      "invoiceNumber": "INV-2026-0091",
+      "cardLast4": "8812",
+      "cardBrand": "Mastercard",
+      "taxAmount": 8.39,
+      "discountAmount": 0,
+      "tutorPayoutAmount": 46.75,
+      "platformFee": 8.25
+    }
+  ],
+  "announcements": [
+    {
+      "id": "ann-1",
+      "title": "🚀 Gainstars Live Payment Gateway & Instant Checkout is Live!",
+      "message": "Students can now seamlessly subscribe to Pro & Gold Star tiers or book 1-on-1 mentorship with instant UPI, Credit/Debit Cards, and NetBanking.",
+      "type": "success",
+      "active": true,
+      "createdAt": "2026-08-24T08:00:00Z",
+      "linkText": "Explore Memberships",
+      "linkAction": "pricing"
+    },
+    {
+      "id": "ann-2",
+      "title": "👨‍🏫 Tutor Applications Open",
+      "message": "Senior engineers & educators can now apply to become certified Gainstars Mentors. Applications are verified and approved by the Admin Board.",
+      "type": "info",
+      "active": true,
+      "createdAt": "2026-08-24T08:30:00Z",
+      "linkText": "Apply to Teach",
+      "linkAction": "tutors"
+    }
+  ],
+  "platformSettings": {
+    "brandName": "Gainstars TechStudio",
+    "tagline": "Gain the Stars of Tech • Live Mentorship, YouTube Masterclasses, Coding Sandboxes & Verified Certifications",
+    "logoIcon": "Sparkles",
+    "primaryColor": "#2563eb",
+    "accentColor": "#f59e0b",
+    "customDomain": "gainstars.in",
+    "youtubeChannelId": "@peeyushpareek6351",
+    "tutorCommissionPct": 85,
+    "currencySymbol": "$",
+    "plans": {
+      "free": {
+        "name": "Community Free",
+        "price": 0,
+        "perks": [
+          "Access to Free YouTube Masterclasses (Mobile Dev, PHP, Git, DSA)",
+          "Interactive Code Playground with In-Browser Execution",
+          "Community Q&A Forum & Live Chat",
+          "Standard AI Coding Mentor (24/7 instant guidance)"
+        ]
+      },
+      "premium": {
+        "name": "Pro Star Developer",
+        "price": 29,
+        "perks": [
+          "All Free + Premium Courses & Complete Playlists",
+          "Interactive Timestamps & AI Code Summaries",
+          "Unlimited AI Debugging & Project Reviews",
+          "Weekly Coding Competitions & Global Leaderboard",
+          "Verified Gainstars Course Badges & PDF Certificates"
+        ]
+      },
+      "gold": {
+        "name": "Gold Star Mentorship",
+        "price": 79,
+        "perks": [
+          "Everything in Pro Star",
+          "2 Free 1-on-1 Tutoring Sessions per month with Peeyush Pareek & Team",
+          "VIP Live Code Collab & Shared Whiteboard Room",
+          "Universal Class Scheduler with Time Zone Sync",
+          "Parent Progress Monitoring Portal with PDF exports"
+        ]
+      },
+      "vip": {
+        "name": "Enterprise VIP Star",
+        "price": 199,
+        "perks": [
+          "Unlimited 1-on-1 Tutoring Access with Top Rated Mentors",
+          "Custom 12-Week Career Roadmap & Production Code Review",
+          "Mock Technical Interviews with Senior Architects",
+          "Dedicated Parent-Tutor Monthly Strategy Sync"
+        ]
+      }
+    }
+  },
+  "enrollments": [
+    {
+      "id": "enr-101",
+      "studentId": "stud-1",
+      "studentName": "Alex Rivera",
+      "studentEmail": "alex.rivera@gainstars.in",
+      "courseId": "course-mobile-app",
+      "courseTitle": "Mobile Application Development Masterclass",
+      "courseThumbnail": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&auto=format&fit=crop&q=80",
+      "category": "Mobile App Dev",
+      "enrolledAt": "2026-08-01T00:00:00Z",
+      "expiresAt": "2026-11-01T00:00:00Z",
+      "accessDurationDays": 90,
+      "status": "active",
+      "pricePaid": 0,
+      "progressPct": 65,
+      "lastAccessedAt": "2026-08-24T08:00:00Z"
+    },
+    {
+      "id": "enr-102",
+      "studentId": "stud-1",
+      "studentName": "Alex Rivera",
+      "studentEmail": "alex.rivera@gainstars.in",
+      "courseId": "course-php-backend",
+      "courseTitle": "PHP Full-Stack & Web Architecture Masterclass",
+      "courseThumbnail": "https://images.unsplash.com/photo-1599507593499-a3f7f7d97f66?w=600&auto=format&fit=crop&q=80",
+      "category": "PHP & Web",
+      "enrolledAt": "2026-08-10T00:00:00Z",
+      "expiresAt": "2026-11-10T00:00:00Z",
+      "accessDurationDays": 90,
+      "status": "active",
+      "pricePaid": 29,
+      "progressPct": 40,
+      "lastAccessedAt": "2026-08-23T14:30:00Z"
+    },
+    {
+      "id": "enr-103",
+      "studentId": "stud-1",
+      "studentName": "Alex Rivera",
+      "studentEmail": "alex.rivera@gainstars.in",
+      "courseId": "course-git-github",
+      "courseTitle": "Git and GitHub Engineering Masterclass",
+      "courseThumbnail": "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?w=600&auto=format&fit=crop&q=80",
+      "category": "Git & DevOps",
+      "enrolledAt": "2026-06-01T00:00:00Z",
+      "expiresAt": "2026-08-30T00:00:00Z",
+      "accessDurationDays": 90,
+      "status": "expiring_soon",
+      "pricePaid": 0,
+      "progressPct": 85,
+      "lastAccessedAt": "2026-08-22T19:00:00Z"
+    },
+    {
+      "id": "enr-104",
+      "studentId": "stud-2",
+      "studentName": "Priya Sharma",
+      "studentEmail": "priya.sharma@gmail.com",
+      "courseId": "course-dsa-mastery",
+      "courseTitle": "Programming and Data Structures (DSA Mastery)",
+      "courseThumbnail": "https://images.unsplash.com/photo-1509228468518-180dd4864904?w=600&auto=format&fit=crop&q=80",
+      "category": "Data Structures & Algorithms",
+      "enrolledAt": "2026-04-01T00:00:00Z",
+      "expiresAt": "2026-07-01T00:00:00Z",
+      "accessDurationDays": 90,
+      "status": "expired",
+      "pricePaid": 39,
+      "progressPct": 100,
+      "lastAccessedAt": "2026-07-01T00:00:00Z"
+    }
+  ],
+  "coupons": [
+    {
+      "id": "coup-1",
+      "code": "GAIN20",
+      "discountPct": 20,
+      "active": true,
+      "description": "20% Off all Course Enrollments & Memberships",
+      "validUntil": "2026-12-31",
+      "maxUses": 500,
+      "usedCount": 142
+    },
+    {
+      "id": "coup-2",
+      "code": "STARS50",
+      "discountPct": 50,
+      "active": true,
+      "description": "50% Flash Discount for Students & New Registrations",
+      "validUntil": "2026-09-30",
+      "maxUses": 200,
+      "usedCount": 88
+    },
+    {
+      "id": "coup-3",
+      "code": "VIP100",
+      "discountPct": 100,
+      "active": true,
+      "description": "100% Scholarship Waiver (Admin / Demo Access)",
+      "validUntil": "2026-12-31",
+      "maxUses": 50,
+      "usedCount": 12
+    }
+  ],
+  "bookings": [
+    {
+      "id": "book-1",
+      "studentId": "GS-STU-88219",
+      "studentName": "Alex Rivera",
+      "tutorId": "tutor-1",
+      "tutorName": "Peeyush Pareek",
+      "tutorAvatar": "https://media.licdn.com/dms/image/v2/D5603AQEMn9oOlXio3g/profile-displayphoto-crop_800_800/B56Z1UeHcoHcAI-/0/1775238678419?e=1788998400&v=beta&t=UMc5QFQxNVoS5dQQThwF93w8DLGusbEowHTfoNKh8mI",
+      "topic": "React 19 Server Actions & Optimistic State",
+      "date": "2026-08-28",
+      "timeSlot": "04:00 PM - 05:00 PM",
+      "durationMinutes": 60,
+      "price": 65,
+      "status": "upcoming",
+      "notes": "Focus on full-stack data flow, optimistic UI mutations and error resilience.",
+      "meetingLink": "https://learn.gainstars.in/room/live-demo",
+      "sessionType": "1-on-1",
+      "timeZone": "IST (UTC +05:30)"
+    }
+  ],
+  "userVideoAnnotations": []
+}
